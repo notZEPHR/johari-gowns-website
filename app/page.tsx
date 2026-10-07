@@ -2,6 +2,7 @@ import React from 'react'
 import NavBar from "@/components/nav-bar";
 import Hero from "@/sections/hero";
 import OurStory from "@/sections/our-story";
+import Designers from "@/sections/designers";
 
 const Page = () => {
     return (
@@ -9,6 +10,7 @@ const Page = () => {
             <NavBar />
             <Hero />
             <OurStory />
+            <Designers/>
         </div>
     )
 }
