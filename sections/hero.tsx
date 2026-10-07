@@ -26,6 +26,7 @@ const Hero = () => {
                             width={1000}
                             height={1000}
                             alt="Hero Image"
+                            loading="eager"
                         />
                     </div>
                 </div>

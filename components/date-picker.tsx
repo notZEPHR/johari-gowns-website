@@ -1,0 +1,86 @@
+
+import {useState} from "react";
+import type { Matcher } from "react-day-picker";
+import {format} from "date-fns";
+import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
+import {Button} from "@/components/ui/button";
+import {Skeleton} from "@/components/ui/skeleton";
+import {Calendar} from "@/components/ui/calendar";
+import {useQuery} from "@tanstack/react-query";
+import {getBookedCountsForMonthAction, getBusinessHoursAction} from "@/lib/actions/queries";
+import {capacityForDate} from "@/lib/utils";
+
+type DatePickerProps = {
+    value?: string;
+    onChange: (date: string) => void;
+    disabled?: Matcher[];
+};
+
+const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
+    const [calendarOpen, setCalendarOpen] = useState(false);
+    const [visibleMonth, setVisibleMonth] = useState(new Date());
+
+
+    const { data: bookedCounts = {}, isPending: countsPending, isFetching: countsFetching } = useQuery({
+        queryKey: ["appointments", "counts", format(visibleMonth, "yyyy-MM")],
+        queryFn: () => getBookedCountsForMonthAction(visibleMonth),
+        staleTime: 60_000,
+    });
+
+    const { data: businessHours = [] } = useQuery({
+        queryKey: ['business-hours'],
+        queryFn: getBusinessHoursAction,
+        staleTime: 5 * 60_000,
+    })
+
+    const isFullyBooked = (date: Date) => {
+        const booked = bookedCounts[format(date, "yyyy-MM-dd")] ?? 0
+        return booked >= capacityForDate(date, businessHours)
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return (
+        <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+            <PopoverTrigger
+                render={
+                    <Button
+                        variant="outline"
+                        data-empty={!value}
+                        className="py-5.75 rounded-[5px] justify-start font-normal text-(--color-ink) border border-(--color-line) cursor-pointer"
+                    />
+                }
+            >
+                {value ? format(new Date(value), "PPP") : <span className="text-[0.8rem] text-muted-foreground">Pick a date</span>}
+            </PopoverTrigger>
+            <PopoverContent className="w-auto max-w-62.5 flex items-center justify-center p-1">
+                {(countsPending || countsFetching) ? (
+                    <div className="relative w-55 h-65">
+                        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[5px] bg-white/50">
+                            <span className="size-4 animate-spin rounded-full border-2 border-(--color-accent) border-t-transparent" />
+                        </div>
+                    </div>
+                ) : (
+                    <Calendar
+                        mode="single"
+                        selected={value ? new Date(value) : undefined}
+                        onSelect={(selectedDate) => {
+                            if (!selectedDate) return;
+
+                            onChange(format(selectedDate, "yyyy-MM-dd"));
+                            setCalendarOpen(false);
+                        }}
+                        onMonthChange={setVisibleMonth}
+                        disabled={[
+                            { before: today },
+                            isFullyBooked,
+                            ...(disabled ?? [])
+                        ]}
+                    />
+                )}
+            </PopoverContent>
+        </Popover>
+    )
+}
+export default DatePicker

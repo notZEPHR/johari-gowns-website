@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import {Fraunces, Geist, Geist_Mono, Jost} from "next/font/google";
 import "./globals.css";
+import TanstackProvider from "@/components/providers/tanstack-providers";
+import {Toaster} from "sonner";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -39,7 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${jost.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TanstackProvider>
+          {children}
+          <Toaster position="top-right" duration={5000} richColors />
+        </TanstackProvider>
+      </body>
     </html>
   );
 }

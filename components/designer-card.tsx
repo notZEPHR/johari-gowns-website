@@ -20,8 +20,8 @@ const DesignerCard = ({ designer }: DesignerCardProps) => {
                     src={designer.image}
                     alt={`${designer.name} wedding dresses`}
                     className="h-full w-full object-cover"
-                    width={200}
-                    height={200}
+                    width={1200}
+                    height={1200}
                 />
             </div>
             <div className="space-y-0.5">

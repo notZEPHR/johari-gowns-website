@@ -1,3 +1,10 @@
+/* ============ BUSINESS HOURS ============ */
+
+export type BusinessHours = {
+    dayOfWeek: number;
+    timeSlot: string
+}
+
 /* ============ DESIGNERS ============ */
 
 export type DesignerPiece = {
@@ -15,4 +22,17 @@ export type Designer = {
     category: 'bridal' | 'prom';
     longDescription?: string;
     pieces: DesignerPiece[];
+}
+
+/* ============ APPOINTMENT ============ */
+
+export type Appointment = {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    date: string;
+    time: string;
+    notes?: string | null;
 }
