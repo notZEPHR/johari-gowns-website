@@ -34,3 +34,38 @@ export const AppointmentSchema = z.object({
         .max(1000, "Please keep your notes under 1,000 characters")
         .optional()
 })
+
+
+export const ContactSchema = z.object({
+    firstName: z
+        .string()
+        .min(1, "First name is required.")
+        .max(50, "First name is too long."),
+
+    lastName: z
+        .string()
+        .min(1, "Last name is required.")
+        .max(50, "Last name is too long."),
+
+    email: z
+        .email("Please enter a valid email address."),
+
+    phone: z
+        .string()
+        .max(14, "Phone number is too long.")
+        .optional()
+        .or(z.literal("")),
+
+    subject: z.enum([
+    "collections",
+    "appointment",
+    "gown",
+    "general",
+    "other",
+]),
+
+    message: z
+        .string()
+        .min(10, "Please enter at least 10 characters.")
+        .max(2000, "Message is too long."),
+});

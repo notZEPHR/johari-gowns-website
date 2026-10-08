@@ -1,3 +1,3 @@
 import {pgEnum} from "drizzle-orm/pg-core";
 
-export const appointmentStatus = pgEnum("appointment_status", ["pending", "confirmed", "cancelled"])
+export const messageSubject = pgEnum("message_subject", ["collections", "appointment", "gown", "general", "other"])

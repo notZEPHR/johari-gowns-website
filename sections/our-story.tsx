@@ -1,61 +1,72 @@
+import Image from "next/image";
+
 const OurStory = () => {
     return (
         <>
-            <section className="section" id="our-story">
-                <div className="wrap our-story-grid">
-                    <div>
-                        <div className="kicker"><span className="num">01</span><span className="rule"></span>Our Story
-                        </div>
-                        <h2 className="section-heading our-story-heading">
-                            Johari Gowns started because dress shopping had stopped feeling personal.
-                        </h2>
-                        <p className="pull">
-                            "We wanted a room where the appointment felt like the point — not the queue
-                            to get one."
-                        </p>
-                        <div className="section-description">
-                            <p>
-                                We opened in a single fitting room above a flower shop, with twelve gowns and no showroom
-                                to speak of. Twenty years later we still keep the atelier small on purpose: one bride,
-                                one stylist, no double-booked slots.
-                            </p>
-                            <p>
-                                Every gown is hand-selected from independent ateliers in Europe, then altered in-house by
-                                a team that treats a hemline the way a tailor treats a suit — as something worth doing
-                                slowly.
-                            </p>
-                        </div>
-                    </div>
+            <section id="our-story">
+                <div className="about-hero">
+                    <Image
+                        src="/images/our-story.jpg"
+                        alt="Johari Gowns"
+                        fill
+                        className="about-hero-image"
+                    />
 
-                    <div className="process">
-                        <div className="process-step">
-                            <span className="process-num">01</span>
-                            <div>
-                                <h4 className="process-step-heading">Consultation</h4>
-                                <p className="process-step-description">We talk venue, silhouette, and budget before a single gown comes off the rack.</p>
-                            </div>
+                    <div className="about-hero-overlay" />
+
+                    <div className="about-hero-content">
+                    <span className="about-eyebrow">
+                        ABOUT JOHARI
+                    </span>
+
+                        <h2 className="about-hero-heading">
+                            A more personal way to find your gown
+                        </h2>
+
+                        <p className="about-hero-subtitle">
+                            A bridal experience, thoughtfully made
+                        </p>
+                    </div>
+                </div>
+
+                {/* Story */}
+                <div className="about-story">
+                    <div className="about-story-inner">
+                        <div className="about-mark">
+                            ✦
                         </div>
-                        <div className="process-step">
-                            <span className="process-num">02</span>
-                            <div>
-                                <h4 className="process-step-heading">Fitting</h4>
-                                <p className="process-step-description">A curated selection, tried on privately, with time to sit with the decision.</p>
-                            </div>
+
+                        <p className="about-story-text">
+                            Johari Gowns was created to bring a personal and
+                            memorable bridal experience closer to home. We want
+                            brides to have a beautiful place where they can feel
+                            comfortable, celebrated, and cared for while finding a
+                            gown for one of the biggest days of their lives.
+                        </p>
+
+                        <p className="about-story-text">
+                            Inspired by the beauty and warmth of Swahili culture,
+                            Johari Gowns brings a subtle Swahili influence into
+                            the boutique — from our name and atmosphere to the
+                            welcoming experience we hope every bride feels when
+                            she walks through our doors.
+                        </p>
+
+                        <div className="about-meaning">
+                        <span className="about-meaning-label">
+                            JOHARI
+                        </span>
+
+                            <p>
+                                “Johari” means <em>“precious gem”</em> in Swahili,
+                                and we believe every bride deserves to feel like
+                                one.
+                            </p>
                         </div>
-                        <div className="process-step">
-                            <span className="process-num">03</span>
-                            <div>
-                                <h4 className="process-step-heading">Tailoring</h4>
-                                <p className="process-step-description">In-house alterations across two to three visits, so the fit is exact, not close.</p>
-                            </div>
-                        </div>
-                        <div className="process-step">
-                            <span className="process-num">04</span>
-                            <div>
-                                <h4 className="process-step-heading">The day</h4>
-                                <p className="process-step-description">Final steam and delivery a week out, so the last thing you think about is the dress.</p>
-                            </div>
-                        </div>
+
+                        <p className="about-welcome">
+                            We can&apos;t wait to welcome you.
+                        </p>
                     </div>
                 </div>
             </section>

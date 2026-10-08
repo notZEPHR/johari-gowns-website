@@ -72,7 +72,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="firstName" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="firstName" className="field-label">
                                                 First Name
                                             </FieldLabel>
                                             <Input
@@ -97,7 +97,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="lastName" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="lastName" className="field-label">
                                                 Last Name
                                             </FieldLabel>
                                             <Input
@@ -124,7 +124,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="email" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="email" className="field-label">
                                                 Email
                                             </FieldLabel>
                                             <Input
@@ -149,7 +149,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="phone" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="phone" className="field-label">
                                                 Phone Number
                                             </FieldLabel>
                                             <Input
@@ -178,7 +178,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="date" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="date" className="field-label">
                                                 Preferred Date
                                             </FieldLabel>
                                             <DatePicker
@@ -197,7 +197,7 @@ const AppointmentForm = () => {
                                     control={control}
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
-                                            <FieldLabel htmlFor="time" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                            <FieldLabel htmlFor="time" className="field-label">
                                                 Preferred Time
                                             </FieldLabel>
                                             <TimePicker
@@ -218,7 +218,7 @@ const AppointmentForm = () => {
                                 control={control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="notes" className="font-normal text-[0.8rem] tracking-[0.02em] text-(--color-ink-soft)">
+                                        <FieldLabel htmlFor="notes" className="field-label">
                                             Preferred Time
                                         </FieldLabel>
                                         <Textarea

@@ -9,7 +9,7 @@ const Appointments = () => {
             <section className="section" id="appointments">
                 <div className="wrap appt-grid grid grid-cols-1 gap-5 lg:grid-cols-2">
                     <div className="appt-info">
-                        <div className="kicker"><span className="num">03</span><span className="rule"></span>Appointments
+                        <div className="kicker"><span className="num">02</span><span className="rule"></span>Appointments
                         </div>
                         <h2 className="section-heading appt-info-heading">Reserve your fitting.</h2>
                         <p className="section-description">

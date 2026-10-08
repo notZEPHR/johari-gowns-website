@@ -1,7 +1,7 @@
 'use server'
 
-import {Appointment} from "@/types/utils";
-import {insertAppointment} from "@/lib/dal/mutations";
+import {Appointment, ContactMessage} from "@/types/utils";
+import {insertAppointment, insertContactMessage} from "@/lib/dal/mutations";
 import {normalizePhoneNumber} from "@/lib/utils";
 
 export const createAppointment = async (values: Omit<Appointment, "id">) => {
@@ -14,6 +14,20 @@ export const createAppointment = async (values: Omit<Appointment, "id">) => {
         return insertAppointment(payload)
     } catch (e) {
         console.error("Failed to create appointment", e);
+        throw e
+    }
+}
+
+export const sendContactMessage = async (values: Omit<ContactMessage, "id">) => {
+    try {
+        const payload = {
+            ...values,
+            phone: values.phone ? normalizePhoneNumber(values.phone) : null,
+        }
+
+        return insertContactMessage(payload)
+    } catch (e) {
+        console.error("Failed to send message", e);
         throw e
     }
 }

@@ -1,5 +1,7 @@
 /* ============ BUSINESS HOURS ============ */
 
+import type {ReactNode} from "react";
+
 export type BusinessHours = {
     dayOfWeek: number;
     timeSlot: string
@@ -36,3 +38,26 @@ export type Appointment = {
     time: string;
     notes?: string | null;
 }
+
+/* ============ LEGAL PAGE ============ */
+
+export type LegalSection = {
+    number: string;
+    title: string;
+    content: ReactNode;
+};
+
+/* ============ CONTACT MESSAGE ============ */
+
+export type MessageSubject = 'collections' | 'appointment' | 'gown' | 'general' | 'other';
+
+export type ContactMessage = {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone?: string | null;
+    subject: MessageSubject;
+    message: string;
+}
+

@@ -12,7 +12,8 @@ const NavBar = () => {
         { name: "Our Story", href: "/#our-story" },
         { name: "Designers", href: "/#designers" },
         { name: "Appointments", href: "/#appointments" },
-        { name: "Reviews", href: "/#reviews" },
+        { name: "About Us", href: "/#about-us" },
+        { name: "Contact Us", href: "/contact-us" },
     ]
 
     useEffect(() => {
@@ -112,9 +113,9 @@ const NavBar = () => {
                     </Button>
                 </div>
 
-                <nav className="mt-5 flex flex-col gap-5 items-start">
+                <nav className="mt-15 flex flex-col gap-5 items-start">
                     {links.map((link) => (
-                        <div key={link.href} className="w-full">
+                        <div key={link.href} className="w-full mb-5">
                             <Link
                                 className="mobile-nav-link"
                                 href={link.href}
@@ -122,7 +123,7 @@ const NavBar = () => {
                             >
                                 {link.name}
                             </Link>
-                            <div className="divider w-full"></div>
+                            <div className="divider w-full mt-5"></div>
                         </div>
                     ))}
                 </nav>

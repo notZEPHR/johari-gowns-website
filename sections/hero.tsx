@@ -13,10 +13,10 @@ const Hero = () => {
                             selected for you before you arrive.</p>
                         <div className="hero-actions">
                             <Link href="#appointments" className="btn btn-solid">Reserve a fitting</Link>
-                            <Link href="#collections" className="btn btn-outline">See the collections</Link>
+                            <Link href="#designers" className="btn btn-outline">See the collections</Link>
                         </div>
-                        <div className="hero-note"><span className="dot"></span> By private appointment only — Monday
-                            to Sunday
+                        <div className="hero-note"><span className="dot"></span> By private appointment only — Wednesday
+                            to Saturday
                         </div>
                     </div>
                     <div className="hero-art order-1 md:order-2 aspect-4/5 overflow-hidden">

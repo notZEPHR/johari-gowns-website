@@ -18,7 +18,7 @@ const Designers = () => {
         <>
             <section className="section section-alt" id="designers">
                 <div className="wrap">
-                    <div className="kicker"><span className="num">02</span><span className="rule"></span>The designers
+                    <div className="kicker"><span className="num">01</span><span className="rule"></span>The designers
                     </div>
                     <div className="section-head">
                         <h2 className="section-heading designer-heading">Four silhouettes, one philosophy: fit before flourish.</h2>
