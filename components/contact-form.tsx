@@ -24,6 +24,9 @@ import {formatPhoneNumber} from "@/lib/utils";
 import {MessageSubject} from "@/types/utils";
 import {Bars} from "@/components/bars";
 import {cn} from "cn";
+import {Checkbox} from "@/components/ui/checkbox";
+import { Label } from "./ui/label";
+import Link from "next/link";
 
 type ContactValues = z.input<typeof ContactSchema>;
 
@@ -44,6 +47,7 @@ const ContactForm = () => {
             phone: "",
             subject: "collections",
             message: "",
+            marketingSmsConsent: false
         },
     });
 
@@ -56,6 +60,8 @@ const ContactForm = () => {
     ];
 
     const appointment = watch("subject") === "appointment"
+    const isConsented = watch("termsConsent")
+
     const queryClient = useQueryClient();
 
     const { mutate, isPending, isError } = useMutation({
@@ -76,7 +82,10 @@ const ContactForm = () => {
         }
     })
 
-    const onSubmit = (values: ContactValues) => mutate(values)
+    // const onSubmit = (values: ContactValues) => mutate(values)
+    const onSubmit = (values: ContactValues) => {
+        console.log(values)
+    }
 
     const onReset = () => {
         reset()
@@ -336,13 +345,64 @@ const ContactForm = () => {
                                     </Field>
                                 )}
                             />
+
+                            <Controller
+                                name="marketingSmsConsent"
+                                control={control}
+                                render={({ field }) => (
+                                    <div className="mt-3 flex items-start gap-3">
+                                        <Checkbox
+                                            id="marketingSmsConsent"
+                                            checked={field.value ?? false}
+                                            onCheckedChange={(checked) =>
+                                                field.onChange(checked)
+                                            }
+                                            className="mt-0.5 size-4 shrink-0 rounded-[3px] border-(--color-line) data-[state=checked]:bg-(--color-accent) data-[state=checked]:border-(--color-accent)"
+                                        />
+
+                                        <label
+                                            htmlFor="marketingSmsConsent"
+                                            className="cursor-pointer font-normal text-[0.72rem] leading-relaxed text-(--color-ink-soft)"
+                                        >
+                                            I agree to receive promotional SMS messages from
+                                            Johari Gowns about new collections, special offers,
+                                            and bridal events. Consent is optional. <strong>Message and
+                                            data rates may apply</strong>. Reply STOP to opt out.
+                                        </label>
+                                    </div>
+                                )}
+                            />
+
+                            <Controller
+                                name="termsConsent"
+                                control={control}
+                                render={({ field }) => (
+                                    <div className="mt-3 flex items-start gap-3">
+                                        <Checkbox
+                                            id="termsConsent"
+                                            checked={field.value ?? false}
+                                            onCheckedChange={(checked) =>
+                                                field.onChange(checked)
+                                            }
+                                            className="mt-0.5 size-4 shrink-0 rounded-[3px] border-(--color-line) data-[state=checked]:bg-(--color-accent) data-[state=checked]:border-(--color-accent)"
+                                        />
+
+                                        <FieldLabel
+                                            htmlFor="termsConsent"
+                                            className="cursor-pointer font-normal text-[0.72rem] leading-relaxed text-(--color-ink-soft)"
+                                        >
+                                            I have read and agree to the <Link href="/terms" className="underline">Terms of Service</Link> and <a href="/privacy" className="underline">Privacy Policy</a>.
+                                        </FieldLabel>
+                                    </div>
+                                )}
+                            />
                         </FieldSet>
                     </FieldGroup>
 
                     <Field className="flex flex-col items-end gap-3 pt-4">
                         <Button
                             type="submit"
-                            disabled={isPending}
+                            disabled={isPending || !isConsented}
                             className="rounded-lg w-full py-5 mt-6 bg-(--color-accent) hover:bg-(--color-accent)/70 text-[#FFFFFF] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none active:scale-95 active:translate-y-0.5"
                         >
                             {isPending

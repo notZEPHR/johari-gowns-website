@@ -61,3 +61,11 @@ export type ContactMessage = {
     message: string;
 }
 
+/* ============ NOTIFICATION SMS ============ */
+
+export type SmsNotification = {
+    body: string;
+    from: string;
+    to: string;
+}
+

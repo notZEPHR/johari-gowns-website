@@ -1,0 +1,44 @@
+'use client'
+
+import React from 'react'
+import {Button} from "@/components/ui/button";
+import {appointmentEmail, appointmentNotificationEmail, contactMessageEmail} from "@/lib/actions/emails";
+import {Appointment, ContactMessage, MessageSubject, SmsNotification} from "@/types/utils";
+import {sendSmsNotification} from "@/lib/actions/sms-notifications";
+
+const EmailWrapper = () => {
+    const appointment: Omit<Appointment, "id"> = {
+        firstName: "Zachariah",
+        lastName: " Benjamin",
+        email: "zakariabenjamen@gmail.com",
+        phone: "(074)-271-8787",
+        date: "Saturday, 09 October 2026",
+        time: "10:00 AM",
+        notes: "I will be arriving with two guest"
+    };
+
+    const contact: Omit<ContactMessage, "id"> = {
+        firstName: "Zachariah",
+        lastName: " Benjamin",
+        email: "zakariabenjamen@gmail.com",
+        phone: "(074)-271-8787",
+        subject: "General enquiry" as MessageSubject,
+        message: "Do you do custom bridal gowns from fabric provided by the client?"
+    };
+
+    const message: SmsNotification = {
+        body: "This is a test message",
+        from: "+13087304492",
+        to: "+19718257208"
+    }
+
+    return (
+        <div className="wrap section">
+            <Button className="btn btn-solid" onClick={() => appointmentEmail(appointment)}>Send Appointment Email</Button>
+            <Button className="btn btn-solid" onClick={() => appointmentNotificationEmail(appointment)}>Send Appointment Notification Email</Button>
+            <Button className="btn btn-solid" onClick={() => contactMessageEmail(contact)}>Send Contact Message Email</Button>
+            <Button className="btn btn-solid" onClick={() =>sendSmsNotification(message)}>Send SMS Notification</Button>
+        </div>
+    )
+}
+export default EmailWrapper

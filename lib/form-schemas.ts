@@ -32,7 +32,11 @@ export const AppointmentSchema = z.object({
         .string()
         .trim()
         .max(1000, "Please keep your notes under 1,000 characters")
-        .optional()
+        .optional(),
+
+    marketingSmsConsent: z.boolean().default(false),
+
+    termsConsent: z.boolean().default(false),
 })
 
 
@@ -68,4 +72,8 @@ export const ContactSchema = z.object({
         .string()
         .min(10, "Please enter at least 10 characters.")
         .max(2000, "Message is too long."),
+
+    marketingSmsConsent: z.boolean().default(false),
+
+    termsConsent: z.boolean().default(false),
 });
