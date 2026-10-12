@@ -88,7 +88,7 @@ const ContactPage = () => {
                                 </p>
 
                                 <Link
-                                    href="/appointments"
+                                    href="/#appointments"
                                     className="contact-book-link"
                                 >
                                     Book a fitting <span>→</span>

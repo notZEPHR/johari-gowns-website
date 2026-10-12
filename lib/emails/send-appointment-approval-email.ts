@@ -64,11 +64,16 @@ export const sendAppointmentApprovedEmail = async ({
         `The Johari Gowns Team`,
     ].join("\n");
 
-    await sendEmail({
+    const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_APPOINTMENT_EMAIL!}>`,
         to: appointment.email,
         subject: "Your Johari Gowns appointment is approved",
         html,
         text,
     });
+
+    return {
+        emailId: response.MessageID,
+        emailErrorCode: response.ErrorCode,
+    }
 };

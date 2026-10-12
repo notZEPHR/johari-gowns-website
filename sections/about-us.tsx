@@ -27,36 +27,36 @@ const AboutUs = () => {
                     </div>
                 </div>
 
-                <div className="process">
-                    <div className="process-step">
-                        <span className="process-num">01</span>
-                        <div>
-                            <h4 className="process-step-heading">Consultation</h4>
-                            <p className="process-step-description">We talk venue, silhouette, and budget before a single gown comes off the rack.</p>
-                        </div>
-                    </div>
-                    <div className="process-step">
-                        <span className="process-num">02</span>
-                        <div>
-                            <h4 className="process-step-heading">Fitting</h4>
-                            <p className="process-step-description">A curated selection, tried on privately, with time to sit with the decision.</p>
-                        </div>
-                    </div>
-                    <div className="process-step">
-                        <span className="process-num">03</span>
-                        <div>
-                            <h4 className="process-step-heading">Tailoring</h4>
-                            <p className="process-step-description">In-house alterations across two to three visits, so the fit is exact, not close.</p>
-                        </div>
-                    </div>
-                    <div className="process-step">
-                        <span className="process-num">04</span>
-                        <div>
-                            <h4 className="process-step-heading">The day</h4>
-                            <p className="process-step-description">Final steam and delivery a week out, so the last thing you think about is the dress.</p>
-                        </div>
-                    </div>
-                </div>
+                {/*<div className="process">*/}
+                {/*    <div className="process-step">*/}
+                {/*        <span className="process-num">01</span>*/}
+                {/*        <div>*/}
+                {/*            <h4 className="process-step-heading">Consultation</h4>*/}
+                {/*            <p className="process-step-description">We talk venue, silhouette, and budget before a single gown comes off the rack.</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="process-step">*/}
+                {/*        <span className="process-num">02</span>*/}
+                {/*        <div>*/}
+                {/*            <h4 className="process-step-heading">Fitting</h4>*/}
+                {/*            <p className="process-step-description">A curated selection, tried on privately, with time to sit with the decision.</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="process-step">*/}
+                {/*        <span className="process-num">03</span>*/}
+                {/*        <div>*/}
+                {/*            <h4 className="process-step-heading">Tailoring</h4>*/}
+                {/*            <p className="process-step-description">In-house alterations across two to three visits, so the fit is exact, not close.</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*    <div className="process-step">*/}
+                {/*        <span className="process-num">04</span>*/}
+                {/*        <div>*/}
+                {/*            <h4 className="process-step-heading">The day</h4>*/}
+                {/*            <p className="process-step-description">Final steam and delivery a week out, so the last thing you think about is the dress.</p>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*</div>*/}
             </div>
         </section>
     );

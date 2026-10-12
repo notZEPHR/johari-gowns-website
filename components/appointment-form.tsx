@@ -59,10 +59,10 @@ const AppointmentForm = () => {
         }
     })
 
-    // const onSubmit = (values: AppointmentValues) => mutate(values)
-    const onSubmit = (values: AppointmentValues) => {
-        console.log(values)
-    }
+    const onSubmit = (values: AppointmentValues) => mutate(values)
+    // const onSubmit = (values: AppointmentValues) => {
+    //     console.log(values)
+    // }
 
     const onReset = () => {
         reset()

@@ -7,10 +7,10 @@ const Hero = () => {
             <section className="hero-section" id="hero">
                 <div className="wrap hero-wrap grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="hero-copy order-2 md:order-1">
-                        <h1 className="hero-heading">Wedding gowns, <em className="hero-gradient-title">chosen quietly.</em></h1>
-                        <p className="description">Johari Gowns is a private bridal atelier for brides who want one dedicated
-                            hour, one stylist, and a room with no one else in it. No racks to fight through — just gowns
-                            selected for you before you arrive.</p>
+                        <h1 className="hero-heading">Wedding gowns, <em className="hero-gradient-title">for every bride.</em></h1>
+                        <p className="description">At Johari Gowns, your bridal appointment is all about you. Enjoy a private,
+                            one-on-one experience where you can comfortably explore our collection at your own pace. With a variety
+                            of styles and sizes, we're here to help every bride find a gown that makes her feel beautiful and confident.</p>
                         <div className="hero-actions">
                             <Link href="#appointments" className="btn btn-solid">Reserve a fitting</Link>
                             <Link href="#designers" className="btn btn-outline">See the collections</Link>

@@ -11,7 +11,12 @@ export const createAppointment = async (values: Omit<Appointment, "id">) => {
             phone: normalizePhoneNumber(values.phone),
         }
 
-        return insertAppointment(payload)
+        const appointmentId = await insertAppointment(payload)
+
+        if (appointmentId) {
+            return appointmentId
+        }
+
     } catch (e) {
         console.error("Failed to create appointment", e);
         throw e

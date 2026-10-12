@@ -78,7 +78,7 @@ export const sendContactMessageEmail = async ({
         contact.message,
     ].join("\n");
 
-    await sendEmail({
+    const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_CONTACT_EMAIL!}>`,
         to: process.env.ADMIN_EMAIL!,
         subject: subjectLine
@@ -87,4 +87,9 @@ export const sendContactMessageEmail = async ({
         html,
         text,
     });
+
+    return {
+        emailId: response.MessageID,
+        emailErrorCode: response.ErrorCode,
+    }
 };

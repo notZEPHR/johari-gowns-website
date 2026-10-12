@@ -82,10 +82,10 @@ const ContactForm = () => {
         }
     })
 
-    // const onSubmit = (values: ContactValues) => mutate(values)
-    const onSubmit = (values: ContactValues) => {
-        console.log(values)
-    }
+    const onSubmit = (values: ContactValues) => mutate(values)
+    // const onSubmit = (values: ContactValues) => {
+    //     console.log(values)
+    // }
 
     const onReset = () => {
         reset()
