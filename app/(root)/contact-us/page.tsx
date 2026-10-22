@@ -33,15 +33,15 @@ const ContactPage = () => {
                 <div className="wrap">
                     <div className="contact-layout">
                         <aside className="contact-details">
-                            <div className="contact-detail">
-                                <span className="contact-detail-label">
-                                    Email
-                                </span>
+                            {/*<div className="contact-detail">*/}
+                            {/*    <span className="contact-detail-label">*/}
+                            {/*        Email*/}
+                            {/*    </span>*/}
 
-                                <a href="mailto:hello@joharigowns.com">
-                                    hello@joharigowns.com
-                                </a>
-                            </div>
+                            {/*    <a href="mailto:hello@joharigowns.com">*/}
+                            {/*        hello@joharigowns.com*/}
+                            {/*    </a>*/}
+                            {/*</div>*/}
 
                             <div className="contact-detail">
                                 <span className="contact-detail-label">

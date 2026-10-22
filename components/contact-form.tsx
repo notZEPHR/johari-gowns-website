@@ -367,7 +367,8 @@ const ContactForm = () => {
                                             I agree to receive promotional SMS messages from
                                             Johari Gowns about new collections, special offers,
                                             and bridal events. Consent is optional. <strong>Message and
-                                            data rates may apply</strong>. Reply STOP to opt out.
+                                            data rates may apply</strong>. Reply <strong>STOP</strong> to opt out.
+                                            For help contact us at <Link className="underline" href="mailto:support@joharigowns.com">support@joharigowns.com</Link>.
                                         </label>
                                     </div>
                                 )}
