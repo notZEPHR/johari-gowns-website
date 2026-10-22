@@ -1,4 +1,4 @@
-import {Designer} from "@/types/utils";
+import {Designer, DressPiece} from "@/types/utils";
 
 export const designers: Designer[] = [
     {
@@ -122,5 +122,63 @@ export const designers: Designer[] = [
         pieces: [
             { id: "p4-1", name: "Neon Glow", image: "/images/designer-4.jpg" },
         ]
+    },
+];
+
+export const dresses: DressPiece[] = [
+    {
+        id: "justin-alexander",
+        image: "/images/designer-1.jpg",
+        category: 'bridal',
+    },
+    {
+        id: "monroe-matisse",
+        image: "/images/designer-2.jpg",
+        category: 'bridal',
+    },
+    {
+        id: "miranda-millie",
+        image: "/images/designer-3.jpg",
+        category: 'bridal',
+    },
+    {
+        id: "mckenna-marnie",
+        image: "/images/designer-4.jpg",
+        category: 'bridal',
+    },
+    {
+        id: "mellisa-macie",
+        image: "/images/designer-5.jpeg",
+        category: 'bridal',
+    },
+    {
+        id: "magdalena-maverick",
+        image: "/images/designer-6.jpeg",
+        category: 'bridal',
+    },
+    {
+        id: "mirabelle-melody",
+        image: "/images/designer-7.jpeg",
+        category: 'bridal',
+    },
+    {
+        id: "prom-1",
+        image: "/images/designer-1.jpg",
+        category: 'prom',
+    },
+    {
+        id: "prom-2",
+        image: "/images/designer-2.jpg",
+        category: 'prom',
+    },
+    {
+        id: "prom-3",
+        image: "/images/designer-3.jpg",
+        category: 'prom',
+    },
+    {
+        id: "prom-4",
+        image: "/images/designer-4.jpg",
+        category: 'prom',
     },
 ];

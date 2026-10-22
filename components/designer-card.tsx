@@ -1,15 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-
-type Designer = {
-    id: string,
-    name: string,
-    description: string,
-    image: string
-}
+import {Designer} from "@/types/utils";
 
 type DesignerCardProps = {
-    designer: Designer
+    designer: Omit<Designer, "category" | "longDescription" | "pieces">
 }
 
 const DesignerCard = ({ designer }: DesignerCardProps) => {

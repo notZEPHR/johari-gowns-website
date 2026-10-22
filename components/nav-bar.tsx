@@ -10,7 +10,8 @@ const NavBar = () => {
 
     const links = [
         { name: "Our Story", href: "/#our-story" },
-        { name: "Designers", href: "/#designers" },
+        // { name: "Designers", href: "/#designers" },
+        { name: "Collection", href: "/#collection" },
         { name: "Appointments", href: "/#appointments" },
         { name: "About Us", href: "/#about-us" },
         { name: "Contact Us", href: "/contact-us" },
@@ -66,7 +67,7 @@ const NavBar = () => {
                             href="/#appointments"
                             className="btn btn-solid nav-btn"
                         >
-                            Book a fitting
+                            Book appointment
                         </Link>
 
                         <Button
@@ -133,7 +134,7 @@ const NavBar = () => {
                     className="btn btn-solid mt-7.5 self-start"
                     onClick={closeMenu}
                 >
-                    Book a fitting
+                    Book appointment
                 </Link>
 
                 <div id="top" />

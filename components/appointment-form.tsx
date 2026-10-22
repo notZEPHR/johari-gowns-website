@@ -301,7 +301,7 @@ const AppointmentForm = () => {
                         >
                             {isPending
                                 ? <Bars className="h-6 w-8"/>
-                                : 'Request appointment'
+                                : 'Book appointment'
                             }
                         </Button>
                         {isError && (
@@ -320,7 +320,7 @@ const AppointmentForm = () => {
                         <p className="mx-auto confirm-panel-description">We'll confirm your slot by email shortly. Keep an eye out — replies
                             sometimes land in promotions or spam.</p>
                     </div>
-                    <button onClick={onReset} type="button" className="btn btn-ghost">Request another appointment
+                    <button onClick={onReset} type="button" className="btn btn-ghost">Book another appointment
                     </button>
                 </div>
             )}

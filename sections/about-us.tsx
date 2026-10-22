@@ -1,3 +1,4 @@
+import Image from "next/image";
 
 const AboutUs = () => {
     return (
@@ -27,6 +28,16 @@ const AboutUs = () => {
                     </div>
                 </div>
 
+                {/*<div className="hero-art order-1 md:order-2 aspect-4/5 overflow-hidden">*/}
+                {/*    <Image*/}
+                {/*        src="/images/atelier.png"*/}
+                {/*        className="h-full w-full object-cover"*/}
+                {/*        width={1500}*/}
+                {/*        height={1500}*/}
+                {/*        alt="Atelier Image"*/}
+                {/*        loading="eager"*/}
+                {/*    />*/}
+                {/*</div>*/}
                 {/*<div className="process">*/}
                 {/*    <div className="process-step">*/}
                 {/*        <span className="process-num">01</span>*/}

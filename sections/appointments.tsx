@@ -11,7 +11,7 @@ const Appointments = () => {
                     <div className="appt-info">
                         <div className="kicker"><span className="num">02</span><span className="rule"></span>Appointments
                         </div>
-                        <h2 className="section-heading appt-info-heading">Reserve your fitting.</h2>
+                        <h2 className="section-heading appt-info-heading">Book your appointment.</h2>
                         <p className="section-description">
                             Appointments run 90 minutes and are limited to one bride at a time — book a few weeks ahead
                             where you can, especially on Saturdays.

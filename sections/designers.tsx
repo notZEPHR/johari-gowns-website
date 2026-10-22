@@ -53,8 +53,8 @@ const Designers = () => {
 
                         <div className="designer-row">
                             <div className="flex items-center gap-4 mb-8">
-                                <h3 className="text-xl font-[var(--heading)] text-[var(--color-ink)]">Prom Collection</h3>
-                                <div className="h-px bg-[var(--color-line)] flex-1"></div>
+                                <h3 className="text-xl font-(--heading) text-(--color-ink)">Prom Collection</h3>
+                                <div className="h-px bg-(--color-line) flex-1"></div>
                             </div>
                             <div className="designer-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                                 {visibleProm.map(designer => (

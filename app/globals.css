@@ -1778,7 +1778,6 @@ footer{
   .designer-card:hover{
     transform: scale(1.1, 1.1);
     background: var(--bg);
-    /*background: var(--color-line);*/
   }
 
   .view-all {

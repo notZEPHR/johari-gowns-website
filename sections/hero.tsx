@@ -12,7 +12,7 @@ const Hero = () => {
                             one-on-one experience where you can comfortably explore our collection at your own pace. With a variety
                             of styles and sizes, we're here to help every bride find a gown that makes her feel beautiful and confident.</p>
                         <div className="hero-actions">
-                            <Link href="#appointments" className="btn btn-solid">Reserve a fitting</Link>
+                            <Link href="#appointments" className="btn btn-solid">Book appointment</Link>
                             <Link href="#designers" className="btn btn-outline">See the collections</Link>
                         </div>
                         <div className="hero-note"><span className="dot"></span> By private appointment only — Wednesday

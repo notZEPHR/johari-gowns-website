@@ -4,13 +4,15 @@ import OurStory from "@/sections/our-story";
 import Designers from "@/sections/designers";
 import Appointments from "@/sections/appointments";
 import AboutUs from "@/sections/about-us";
+import Collection from "@/sections/collection";
 
 const Page = () => {
     return (
         <div>
             <Hero />
             <OurStory />
-            <Designers/>
+            {/*<Designers/>*/}
+            <Collection/>
             <Appointments/>
             <AboutUs/>
         </div>

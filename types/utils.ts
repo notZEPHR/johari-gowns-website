@@ -26,6 +26,17 @@ export type Designer = {
     pieces: DesignerPiece[];
 }
 
+/* ============ COLLECTION ============ */
+
+type DressType = 'bridal' | 'prom';
+
+export type DressPiece = {
+    id: string;
+    image: string;
+    category: DressType;
+    price?: string;
+}
+
 /* ============ APPOINTMENT ============ */
 
 export type Appointment = {

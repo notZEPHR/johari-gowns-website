@@ -79,19 +79,19 @@ const ContactPage = () => {
 
                             <div className="contact-detail contact-detail-note">
                                 <span className="contact-detail-label">
-                                    Prefer a fitting?
+                                    Prefer an appointment?
                                 </span>
 
                                 <p>
                                     For gown appointments, you can reserve
-                                    your private fitting directly.
+                                    a private one directly.
                                 </p>
 
                                 <Link
                                     href="/#appointments"
                                     className="contact-book-link"
                                 >
-                                    Book a fitting <span>→</span>
+                                    Book appointment <span>→</span>
                                 </Link>
                             </div>
                         </aside>
