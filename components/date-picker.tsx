@@ -55,15 +55,11 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
                 {value ? format(new Date(value), "PPP") : <span className="text-[0.8rem] text-muted-foreground">Pick a date</span>}
             </PopoverTrigger>
             <PopoverContent className="w-auto max-w-62.5 flex items-center justify-center p-1">
-                {(countsPending || countsFetching) ? (
-                    <div className="relative w-55 h-65">
-                        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[5px] bg-white/50">
-                            <span className="size-4 animate-spin rounded-full border-2 border-(--color-accent) border-t-transparent" />
-                        </div>
-                    </div>
-                ) : (
+                <div className="relative">
                     <Calendar
                         mode="single"
+                        month={visibleMonth}
+                        onMonthChange={setVisibleMonth}
                         selected={value ? new Date(value) : undefined}
                         onSelect={(selectedDate) => {
                             if (!selectedDate) return;
@@ -71,14 +67,18 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
                             onChange(format(selectedDate, "yyyy-MM-dd"));
                             setCalendarOpen(false);
                         }}
-                        onMonthChange={setVisibleMonth}
                         disabled={[
                             { before: today },
                             isFullyBooked,
                             ...(disabled ?? [])
                         ]}
                     />
-                )}
+                    {(countsPending || countsFetching) && (
+                        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[5px] bg-white/50">
+                            <span className="size-4 animate-spin rounded-full border-2 border-(--color-accent) border-t-transparent" />
+                        </div>
+                    )}
+                </div>
             </PopoverContent>
         </Popover>
     )
