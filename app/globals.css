@@ -172,6 +172,10 @@ footer{
   padding-bottom: calc(0px + env(safe-area-inset-bottom, 0px));
 }
 
+#sentry-feedback {
+  --inset: auto auto 0 0;
+}
+
 @keyframes heroIn{
   to{
     opacity: 1;
