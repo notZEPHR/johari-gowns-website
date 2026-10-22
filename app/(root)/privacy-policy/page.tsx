@@ -193,7 +193,7 @@ const PrivacyPolicyPage = () => {
 
                             <p>
                                 <strong>Email:</strong>{" "}
-                                help@joharigowns.com
+                                support@joharigowns.com
                             </p>
                         </>
                     ),

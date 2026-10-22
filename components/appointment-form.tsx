@@ -286,7 +286,7 @@ const AppointmentForm = () => {
                                             htmlFor="termsConsent"
                                             className="cursor-pointer font-normal text-[0.72rem] leading-relaxed text-(--color-ink-soft)"
                                         >
-                                            I have read and agree to the <Link href="/terms" className="underline">Terms of Service</Link> and <a href="/privacy" className="underline">Privacy Policy</a>.
+                                            I have read and agree to the <Link href="/terms-of-service" className="underline">Terms of Service</Link> and <a href="/privacy-policy" className="underline">Privacy Policy</a>.
                                         </FieldLabel>
                                     </div>
                                 )}
