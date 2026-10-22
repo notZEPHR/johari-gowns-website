@@ -38,7 +38,7 @@ const Footer = () => {
                     <h5 className="footer-heading">Stay in the loop</h5>
                     <ul className="footer-lists">
                         <li><Link href="tel:+13088704287">+1 (308) 870-4287</Link></li>
-                        <li><Link href="mailto:hello@joharigowns.com">hello@joharigowns.com</Link></li>
+                        <li><Link href="mailto:help@joharigowns.com">help@joharigowns.com</Link></li>
                     </ul>
                 </div>
             </div>

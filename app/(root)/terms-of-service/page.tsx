@@ -16,7 +16,7 @@ const TermsOfServicePage = () => {
                             Johari Gowns is a private bridal atelier offering
                             wedding gown fittings and related bridal services.
                             Our website provides information about our
-                            collections, designers, atelier, and appointment
+                            collections, background, and appointment
                             availability.
                         </p>
                     ),
@@ -90,8 +90,8 @@ const TermsOfServicePage = () => {
                     title: "Our collections",
                     content: (
                         <p>
-                            Images, descriptions, designer names, gowns,
-                            fabrics, colors, prices, and other collection
+                            Images, descriptions, gowns,
+                            fabrics, colors, and other collection
                             information displayed on the website are provided
                             for general informational purposes. Availability
                             may vary, and not every gown shown online will
@@ -169,7 +169,7 @@ const TermsOfServicePage = () => {
 
                             <p>
                                 <strong>Email:</strong>{" "}
-                                hello@joharigowns.com
+                                help@joharigowns.com
                             </p>
                         </>
                     ),

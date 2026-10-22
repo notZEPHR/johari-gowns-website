@@ -24,13 +24,13 @@ const PrivacyPolicyPage = () => {
                                 share with us.
                             </p>
 
-                            <p>
-                                We may also collect basic technical
-                                information about how you interact with our
-                                website, such as browser information, device
-                                information, and general website usage data,
-                                where applicable.
-                            </p>
+                            {/*<p>*/}
+                            {/*    We may also collect basic technical*/}
+                            {/*    information about how you interact with our*/}
+                            {/*    website, such as browser information, device*/}
+                            {/*    information, and general website usage data,*/}
+                            {/*    where applicable.*/}
+                            {/*</p>*/}
                         </>
                     ),
                 },
@@ -193,7 +193,7 @@ const PrivacyPolicyPage = () => {
 
                             <p>
                                 <strong>Email:</strong>{" "}
-                                hello@joharigowns.com
+                                help@joharigowns.com
                             </p>
                         </>
                     ),
