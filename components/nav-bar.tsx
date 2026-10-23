@@ -55,7 +55,7 @@ const NavBar = () => {
                         />
                         <Link
                             href="/#hero"
-                            className="hidden md:flex logo"
+                            className="logo"
                         >
                             Johari Gowns
                         </Link>
@@ -106,12 +106,9 @@ const NavBar = () => {
                 `}
             >
                 <div className="mobile-menu-top">
-                    <Image
-                        src='/images/logo.png'
-                        alt="Johari Gowns Logo"
-                        width={60}
-                        height={60}
-                    />
+                    <span className="logo">
+                        Johari Gowns
+                    </span>
 
                     <Button
                         type="button"

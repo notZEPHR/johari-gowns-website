@@ -1,7 +1,7 @@
 
 import {useState} from "react";
 import type { Matcher } from "react-day-picker";
-import {format} from "date-fns";
+import {format, parse} from "date-fns";
 import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 import {Button} from "@/components/ui/button";
 import {Skeleton} from "@/components/ui/skeleton";
@@ -16,6 +16,10 @@ type DatePickerProps = {
     disabled?: Matcher[];
 };
 
+const DATE_FORMAT = "yyyy-MM-dd";
+const parseDate = (v?: string) => (v ? parse(v, DATE_FORMAT, new Date()) : undefined)
+
+
 const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
     const [calendarOpen, setCalendarOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(new Date());
@@ -23,7 +27,7 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
 
     const { data: bookedCounts = {}, isPending: countsPending, isFetching: countsFetching } = useQuery({
         queryKey: ["appointments", "counts", format(visibleMonth, "yyyy-MM")],
-        queryFn: () => getBookedCountsForMonthAction(visibleMonth),
+        queryFn: () => getBookedCountsForMonthAction(format(visibleMonth, "yyyy-MM")),
         staleTime: 60_000,
     });
 
@@ -41,6 +45,8 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    const selectedDate = parseDate(value);
+
     return (
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
             <PopoverTrigger
@@ -52,7 +58,7 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
                     />
                 }
             >
-                {value ? format(new Date(value), "PPP") : <span className="text-[0.8rem] text-muted-foreground">Pick a date</span>}
+                {selectedDate ? format(selectedDate, "PPP") : <span className="text-[0.8rem] text-muted-foreground">Pick a date</span>}
             </PopoverTrigger>
             <PopoverContent className="w-auto max-w-62.5 flex items-center justify-center p-1">
                 <div className="relative">

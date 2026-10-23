@@ -2,7 +2,7 @@
 
 import {fetchBookedCountsForMonth, fetchBookedTimesForDate, fetchBusinessHours} from "@/lib/dal/queries";
 
-export const getBookedCountsForMonthAction = async (month: Date) => {
+export const getBookedCountsForMonthAction = async (month: string) => {
     try {
         return fetchBookedCountsForMonth(month)
     } catch (e) {

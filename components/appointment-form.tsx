@@ -284,7 +284,7 @@ const AppointmentForm = () => {
 
                                         <FieldLabel
                                             htmlFor="termsConsent"
-                                            className="cursor-pointer font-normal text-[0.72rem] leading-relaxed text-(--color-ink-soft)"
+                                            className="cursor-pointer font-normal text-[0.72rem] leading-relaxed text-(--color-ink-soft) inline"
                                         >
                                             I have read and agree to the <Link href="/terms-of-service" className="underline">Terms of Service</Link> and <a href="/privacy-policy" className="underline">Privacy Policy</a>.
                                         </FieldLabel>

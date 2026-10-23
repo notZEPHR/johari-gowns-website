@@ -5,7 +5,7 @@ import {and, eq, gte, lte} from "drizzle-orm";
 import {businessHours} from "@/drizzle/schema/business-hours-schema";
 import {BusinessHours} from "@/types/utils";
 
-export const fetchBookedCountsForMonth = async (month: Date) => {
+export const fetchBookedCountsForMonth = async (month: string) => {
     const start = format(startOfMonth(month), "yyyy-MM-dd")
     const end = format(endOfMonth(month), "yyyy-MM-dd")
 
