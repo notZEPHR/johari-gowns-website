@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {Button} from "@/components/ui/button";
+import Image from "next/image";
 
 const NavBar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -11,7 +12,7 @@ const NavBar = () => {
     const links = [
         { name: "Our Story", href: "/#our-story" },
         // { name: "Designers", href: "/#designers" },
-        { name: "Collection", href: "/#collection" },
+        { name: "Gallery", href: "/#collection" },
         { name: "Appointments", href: "/#appointments" },
         { name: "About Us", href: "/#about-us" },
         { name: "Contact Us", href: "/contact-us" },
@@ -45,12 +46,20 @@ const NavBar = () => {
                 }
             >
                 <div className="wrap nav-inner">
-                    <Link
-                        href="/#hero"
-                        className="logo"
-                    >
-                        Johari Gowns
-                    </Link>
+                    <div className="flex items-center gap-5">
+                        <Image
+                            src='/images/logo.png'
+                            alt="Johari Gowns Logo"
+                            width={60}
+                            height={60}
+                        />
+                        <Link
+                            href="/#hero"
+                            className="hidden md:flex logo"
+                        >
+                            Johari Gowns
+                        </Link>
+                    </div>
 
                     <ul className="nav-links">
                         {links.map((link) => (
@@ -97,9 +106,12 @@ const NavBar = () => {
                 `}
             >
                 <div className="mobile-menu-top">
-                    <span className="logo">
-                        Johari Gowns
-                    </span>
+                    <Image
+                        src='/images/logo.png'
+                        alt="Johari Gowns Logo"
+                        width={60}
+                        height={60}
+                    />
 
                     <Button
                         type="button"

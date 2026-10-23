@@ -15,7 +15,7 @@ const Footer = () => {
                     <ul className="footer-lists">
                         <li><Link className="footer-nav" href="/#our-story">Our story</Link></li>
                         {/*<li><Link className="footer-nav" href="/#designers">Designers</Link></li>*/}
-                        <li><Link className="footer-nav" href="/#collection">Collection</Link></li>
+                        <li><Link className="footer-nav" href="/#collection">Gallery</Link></li>
                         <li><Link className="footer-nav" href="/#appointments">Appointments</Link></li>
                         <li><Link className="footer-nav" href="/#about-us">About Us</Link></li>
                         <li><Link className="footer-nav" href="/contact-us">Contact Us</Link></li>

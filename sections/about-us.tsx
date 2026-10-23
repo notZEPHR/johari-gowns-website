@@ -5,8 +5,7 @@ const AboutUs = () => {
         <section className="section section-alt" id="about-us">
             <div className="wrap our-story-grid">
                 <div>
-                    <div className="kicker"><span className="num">03</span><span className="rule"></span>About Us
-                    </div>
+                    {/*<div className="kicker"><span className="num">03</span><span className="rule"></span>About Us</div>*/}
                     <h2 className="section-heading our-story-heading">
                         Johari Gowns started because dress shopping had stopped feeling personal.
                     </h2>

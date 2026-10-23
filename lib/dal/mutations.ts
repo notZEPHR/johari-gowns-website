@@ -6,6 +6,7 @@ import {createMessage} from "@/lib/sms/send-appointment-notification-sms";
 import {sendAppointmentApprovedEmail} from "@/lib/emails/send-appointment-approval-email";
 import {sendAppointmentNotificationEmail} from "@/lib/emails/send-appointment-notification-email";
 import {sendContactMessageEmail} from "@/lib/emails/send-contact-message-email";
+import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-message-confirmation-email";
 
 type newAppointment = typeof appointment.$inferInsert;
 type newContactMessage = typeof contactMessage.$inferInsert;
@@ -75,7 +76,9 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
         message: values.message
     };
 
+    const userContactMessageEmailNotification = await sendContactMessageConfirmationEmail({contact})
     const adminContactMessageEmailNotification = await sendContactMessageEmail({contact})
+
     const message: SmsNotification = {
         body: "You have a new message from your website. Check your email for more details",
         from: process.env.TWILIO_PHONE_NUMBER!,
@@ -89,6 +92,10 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
         emailNotification: {
             id: adminContactMessageEmailNotification.emailId,
             error: adminContactMessageEmailNotification.emailErrorCode,
+        },
+        userEmailNotification: {
+            id: userContactMessageEmailNotification.emailId,
+            error: userContactMessageEmailNotification.emailErrorCode,
         },
         smsNotification: {
             sid: notification.sid,

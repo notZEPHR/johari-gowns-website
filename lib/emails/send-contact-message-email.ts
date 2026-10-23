@@ -80,7 +80,7 @@ export const sendContactMessageEmail = async ({
 
     const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_CONTACT_EMAIL!}>`,
-        to: process.env.ADMIN_EMAIL!,
+        to: process.env.POSTMARK_ADMIN_EMAIL!,
         subject: subjectLine
             ? `New message from ${name}: ${truncate(subjectLine, 60)}`
             : `New message from ${name}`,

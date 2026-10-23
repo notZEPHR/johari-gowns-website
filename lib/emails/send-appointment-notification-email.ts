@@ -33,7 +33,7 @@ export const sendAppointmentNotificationEmail = async ({
         footer: adminFooter,
         content: `
       ${heading("New appointment booked")}
-      ${paragraph("A customer just booked a gown fitting. It was approved automatically.")}
+      ${paragraph("A customer just booked an appointment. It was approved automatically.")}
 
       ${detailsCard([
             { label: "Name", value: name },
@@ -72,7 +72,7 @@ export const sendAppointmentNotificationEmail = async ({
 
     const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_APPOINTMENT_EMAIL!}>`,
-        to: process.env.ADMIN_EMAIL!,
+        to: process.env.POSTMARK_ADMIN_EMAIL!,
         subject: `New appointment: ${name}, ${appointment.date}`,
         html,
         text,

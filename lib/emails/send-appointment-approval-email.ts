@@ -30,7 +30,7 @@ export const sendAppointmentApprovedEmail = async ({
         footer: customerFooter,
         content: `
       ${heading(`Your appointment is approved, ${first}!`)}
-      ${paragraph("We can't wait to meet you. Here are the details of your gown fitting.")}
+      ${paragraph("We can't wait to meet you. Here are the details of your appointment.")}
 
       ${detailsCard([
             { label: "Date", value: appointment.date },

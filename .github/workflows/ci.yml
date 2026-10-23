@@ -39,3 +39,8 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder-anon-key
           SUPABASE_SECRET_KEY: placeholder-secret-key
+          POSTMARK_ADMIN_EMAIL: adminplaceholder@email.com
+          POSTMARK_MAIN_EMAIL: mainplaceholder@email.com
+          POSTMARK_APPOINTMENT_EMAIL: appointmentsplaceholder@email.com
+          POSTMARK_CONTACT_EMAIL: supportplaceholder@email.com
+          POSTMARK_SERVER_TOKEN: placeholder-secret-key

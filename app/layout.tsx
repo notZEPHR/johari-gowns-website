@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import {Fraunces, Geist, Geist_Mono, Jost} from "next/font/google";
+import {Fraunces, Geist, Geist_Mono, Jost, MonteCarlo} from "next/font/google";
 import "./globals.css";
 import TanstackProvider from "@/components/providers/tanstack-providers";
 import {Toaster} from "sonner";
@@ -20,6 +20,14 @@ const jost = Jost({
   display: "swap",
 })
 
+const monteCarlo = MonteCarlo({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal"],
+  variable: "--font-monte-carlo",
+  display: "swap",
+})
+
 export const metadata: Metadata = {
   title: "Johari Gowns",
   description:
@@ -32,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jost.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${jost.variable} ${monteCarlo.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col">

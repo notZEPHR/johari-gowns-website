@@ -2,6 +2,7 @@ import {dresses} from "@/constants/utils";
 import Image from "next/image";
 import {DressPiece} from "@/types/utils";
 import Marquee from "@/components/ui/marquee";
+import ScrollMarquee from "@/components/ui/scroll-marquee";
 
 const rows = [
     {title: "Bridal Collection", category: "bridal", reverse: false},
@@ -17,13 +18,18 @@ const CollectionMarquee = () => (
                     <div className="h-px bg-(--color-line) flex-1"></div>
                 </div>
                 {/* plain full-width wrapper: no grid */}
-                <div className="w-full overflow-hidden">
-                    <Marquee pauseOnHover reverse={reverse} className="[--duration:40s] [--gap:1.5rem]">
-                        {dresses.filter(d => d.category === category).map(dress => (
-                            <CollectionCard key={dress.id} dress={dress}/>
-                        ))}
-                    </Marquee>
-                </div>
+                {/*<div className="w-full overflow-hidden">*/}
+                {/*    <Marquee pauseOnHover reverse={reverse} className="[--duration:40s] [--gap:1.5rem]">*/}
+                {/*        {dresses.filter(d => d.category === category).map(dress => (*/}
+                {/*            <CollectionCard key={dress.id} dress={dress}/>*/}
+                {/*        ))}*/}
+                {/*    </Marquee>*/}
+                {/*</div>*/}
+                <ScrollMarquee label={title} reverse={reverse} speed={40}>
+                    {dresses.filter(d => d.category === category).map(dress => (
+                        <CollectionCard key={dress.id} dress={dress}/>
+                    ))}
+                </ScrollMarquee>
             </div>
         ))}
     </div>
@@ -40,6 +46,7 @@ const CollectionCard = ({dress}: {dress: DressPiece}) => (
                 width={600}
                 height={800}
                 sizes="300px"
+                loading="eager"
             />
         </div>
     </div>
