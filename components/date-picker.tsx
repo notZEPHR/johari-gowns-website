@@ -66,7 +66,7 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
                         mode="single"
                         month={visibleMonth}
                         onMonthChange={setVisibleMonth}
-                        selected={value ? new Date(value) : undefined}
+                        selected={selectedDate}
                         onSelect={(selectedDate) => {
                             if (!selectedDate) return;
 
