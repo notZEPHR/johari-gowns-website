@@ -8,16 +8,14 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {Calendar} from "@/components/ui/calendar";
 import {useQuery} from "@tanstack/react-query";
 import {getBookedCountsForMonthAction, getBusinessHoursAction} from "@/lib/actions/queries";
-import {capacityForDate} from "@/lib/utils";
+import {capacityForDate, parseDate} from "@/lib/utils";
+import {DATE_FORMAT} from "@/constants/utils";
 
 type DatePickerProps = {
     value?: string;
     onChange: (date: string) => void;
     disabled?: Matcher[];
 };
-
-const DATE_FORMAT = "yyyy-MM-dd";
-const parseDate = (v?: string) => (v ? parse(v, DATE_FORMAT, new Date()) : undefined)
 
 
 const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {

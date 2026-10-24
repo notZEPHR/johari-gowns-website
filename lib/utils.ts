@@ -1,4 +1,6 @@
 import {BusinessHours} from "@/types/utils";
+import {parse} from "date-fns";
+import {DATE_FORMAT} from "@/constants/utils";
 
 export { cn } from "cn"
 
@@ -34,3 +36,7 @@ const formatTimeLabel = (time: string) => {
     const hour12 = h % 12 === 0 ? 12 : h % 12;
     return `${hour12}:${m.toString().padStart(2, "0")} ${period}`;
 }
+
+export const parseDate = (v?: string) => (v ? parse(v, DATE_FORMAT, new Date()) : undefined)
+
+export const parseDateString = (v: string) => parse(v, DATE_FORMAT, new Date());

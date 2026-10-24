@@ -1,4 +1,4 @@
-import {slotsForDate} from "@/lib/utils";
+import {parseDateString, slotsForDate} from "@/lib/utils";
 import {Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {useQuery} from "@tanstack/react-query";
 import {getBookedTimesForDateAction, getBusinessHoursAction} from "@/lib/actions/queries";
@@ -24,7 +24,7 @@ const TimePicker = ({ value, onChange, date }: TimePickerProps) => {
     })
 
     const options = date
-        ? slotsForDate(new Date(date), businessHours).filter((h) => !bookedTimes.includes(h.value))
+        ? slotsForDate(parseDateString(date), businessHours).filter((h) => !bookedTimes.includes(h.value))
         : []
     return (
         <Select

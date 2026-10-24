@@ -1,5 +1,7 @@
 import {Designer, DressPiece} from "@/types/utils";
 
+export const DATE_FORMAT = "yyyy-MM-dd";
+
 export const designers: Designer[] = [
     {
         id: "justin-alexander",

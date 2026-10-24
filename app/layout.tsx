@@ -34,6 +34,9 @@ export const metadata: Metadata = {
       "Discover timeless wedding gowns at Johari Gowns, a private bridal atelier offering" +
       "personalized fittings and elegant bridal and prom dress collections. Book your private" +
       "appointment today.",
+  icons: {
+    icon: "/images/logo.png",
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
