@@ -12,12 +12,14 @@ const getPostmarkClient = () => {
 export const sendEmail = ({
                               from,
                               to,
+                              replyTo,
                               subject,
                               html,
                               text
                           }: {
     from: string,
     to: string,
+    replyTo: string,
     subject: string,
     html: string,
     text: string
@@ -25,7 +27,7 @@ export const sendEmail = ({
     return getPostmarkClient().sendEmail({
         From: from,
         To: to,
-        ReplyTo: process.env.POSTMARK_MAIN_EMAIL!,
+        ReplyTo: replyTo,
         Subject: subject,
         HtmlBody: html,
         TextBody: text,

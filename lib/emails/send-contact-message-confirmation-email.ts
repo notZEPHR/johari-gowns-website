@@ -103,6 +103,7 @@ export const sendContactMessageConfirmationEmail = async ({
     const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_CONTACT_EMAIL!}>`,
         to: contact.email,
+        replyTo: process.env.POSTMARK_CONTACT_EMAIL!,
         subject: "We've received your message",
         html,
         text,

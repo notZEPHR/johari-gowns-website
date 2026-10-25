@@ -67,6 +67,7 @@ export const sendAppointmentApprovedEmail = async ({
     const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_APPOINTMENT_EMAIL!}>`,
         to: appointment.email,
+        replyTo: process.env.POSTMARK_APPOINTMENT_EMAIL!,
         subject: "Your Johari Gowns appointment is approved",
         html,
         text,

@@ -73,6 +73,7 @@ export const sendAppointmentNotificationEmail = async ({
     const response = await sendEmail({
         from: `Johari Gowns <${process.env.POSTMARK_APPOINTMENT_EMAIL!}>`,
         to: process.env.POSTMARK_ADMIN_EMAIL!,
+        replyTo: process.env.POSTMARK_APPOINTMENT_EMAIL!,
         subject: `New appointment: ${name}, ${appointment.date}`,
         html,
         text,

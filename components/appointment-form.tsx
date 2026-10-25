@@ -59,10 +59,10 @@ const AppointmentForm = () => {
         }
     })
 
-    // const onSubmit = (values: AppointmentValues) => mutate(values)
-    const onSubmit = () => {
-        toast.info("Appointments are disabled while email verification system is pending approval")
-    }
+    const onSubmit = (values: AppointmentValues) => mutate(values)
+    // const onSubmit = () => {
+    //     toast.info("Appointments are disabled while email verification system is pending approval")
+    // }
 
     const onReset = () => {
         reset()

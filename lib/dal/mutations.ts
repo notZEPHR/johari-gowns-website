@@ -32,13 +32,13 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
     const userAppointmentEmailConfirmation = await sendAppointmentApprovedEmail({appointment: newAppointment})
     const adminAppointmentEmailNotification = await sendAppointmentNotificationEmail({appointment: newAppointment})
 
-    const message: SmsNotification = {
-        body: "A new appointment has been booked. Check your email for more details",
-        from: process.env.TWILIO_PHONE_NUMBER!,
-        to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
-    }
-
-    const notification = await createMessage(message)
+    // const message: SmsNotification = {
+    //     body: "A new appointment has been booked. Check your email for more details",
+    //     from: process.env.TWILIO_PHONE_NUMBER!,
+    //     to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
+    // }
+    //
+    // const notification = await createMessage(message)
 
     return {
         appointmentId: appointmentRow.id,
@@ -50,12 +50,12 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
             id: adminAppointmentEmailNotification.emailId,
             error: adminAppointmentEmailNotification.emailErrorCode,
         },
-        smsNotification: {
-            sid: notification.sid,
-            status: notification.status,
-            errorMessage: notification.errorMessage,
-            errorCode: notification.errorCode,
-        }
+        // smsNotification: {
+        //     sid: notification.sid,
+        //     status: notification.status,
+        //     errorMessage: notification.errorMessage,
+        //     errorCode: notification.errorCode,
+        // }
     };
 }
 
@@ -79,13 +79,13 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
     const userContactMessageEmailNotification = await sendContactMessageConfirmationEmail({contact})
     const adminContactMessageEmailNotification = await sendContactMessageEmail({contact})
 
-    const message: SmsNotification = {
-        body: "You have a new message from your website. Check your email for more details",
-        from: process.env.TWILIO_PHONE_NUMBER!,
-        to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
-    }
-
-    const notification = await createMessage(message)
+    // const message: SmsNotification = {
+    //     body: "You have a new message from your website. Check your email for more details",
+    //     from: process.env.TWILIO_PHONE_NUMBER!,
+    //     to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
+    // }
+    //
+    // const notification = await createMessage(message)
 
     return {
         contactMessageId: contactMessageRow.id,
@@ -97,11 +97,11 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
             id: userContactMessageEmailNotification.emailId,
             error: userContactMessageEmailNotification.emailErrorCode,
         },
-        smsNotification: {
-            sid: notification.sid,
-            status: notification.status,
-            errorMessage: notification.errorMessage,
-            errorCode: notification.errorCode,
-        }
+        // smsNotification: {
+        //     sid: notification.sid,
+        //     status: notification.status,
+        //     errorMessage: notification.errorMessage,
+        //     errorCode: notification.errorCode,
+        // }
     }
 }

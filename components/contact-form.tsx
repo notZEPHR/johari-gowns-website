@@ -82,10 +82,10 @@ const ContactForm = () => {
         }
     })
 
-    // const onSubmit = (values: ContactValues) => mutate(values)
-    const onSubmit = () => {
-        toast.info("Contact messages are disabled while email verification system is pending approval")
-    }
+    const onSubmit = (values: ContactValues) => mutate(values)
+    // const onSubmit = () => {
+    //     toast.info("Contact messages are disabled while email verification system is pending approval")
+    // }
 
     const onReset = () => {
         reset()
