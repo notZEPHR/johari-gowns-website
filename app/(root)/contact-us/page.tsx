@@ -134,7 +134,7 @@ const ContactPage = () => {
                             href="/#appointments"
                             className="btn btn-solid"
                         >
-                            Reserve a fitting
+                            Book appointment
                         </Link>
                     </div>
                 </div>

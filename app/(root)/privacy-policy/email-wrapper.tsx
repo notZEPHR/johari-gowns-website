@@ -34,8 +34,9 @@ const EmailWrapper = () => {
     };
 
     const message: SmsNotification = {
-        body: "This is a test message",
-        from: "+13087304492",
+        contentSid: "HX19110a0752a4ffc9921ea13fe5eed40b",
+        contentVariables: {"1": "Owen"},
+        messagingServiceSid: "MG38ecf460dbfe4035bb7b0974c5486348",
         to: "+19718257208"
     }
 

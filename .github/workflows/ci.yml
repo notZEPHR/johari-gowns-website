@@ -44,3 +44,9 @@ jobs:
           POSTMARK_APPOINTMENT_EMAIL: appointmentsplaceholder@email.com
           POSTMARK_CONTACT_EMAIL: supportplaceholder@email.com
           POSTMARK_SERVER_TOKEN: placeholder-secret-key
+          TWILIO_APPOINTMENT_CONFIRMATION_CLIENT_TEMPLATE: placeholder-template-1-id
+          TWILIO_APPOINTMENT_CONFIRMATION_ADMIN_TEMPLATE: placeholder-template-2-id
+          TWILIO_APPOINTMENT_REMINDER_CLIENT_7DAYS_TEMPLATE: placeholder-template-3-id
+          TWILIO_APPOINTMENT_REMINDER_CLIENT_24HRS_TEMPLATE: placeholder-template-4-id
+          TWILIO_APPOINTMENT_REMINDER_ADMIN_TEMPLATE: placeholder-template-5-id
+          TWILIO_CONTACT_MESSAGE_NOTIFICATION_ADMIN_TEMPLATE: placeholder-template-6-id

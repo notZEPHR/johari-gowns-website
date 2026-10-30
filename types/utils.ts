@@ -75,8 +75,9 @@ export type ContactMessage = {
 /* ============ NOTIFICATION SMS ============ */
 
 export type SmsNotification = {
-    body: string;
-    from: string;
+    contentSid: string;
+    contentVariables?: Record<string, string>;
+    messagingServiceSid: string;
     to: string;
 }
 

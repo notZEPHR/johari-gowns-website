@@ -7,6 +7,8 @@ import {sendAppointmentApprovedEmail} from "@/lib/emails/send-appointment-approv
 import {sendAppointmentNotificationEmail} from "@/lib/emails/send-appointment-notification-email";
 import {sendContactMessageEmail} from "@/lib/emails/send-contact-message-email";
 import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-message-confirmation-email";
+import {sendSmsNotification} from "@/lib/actions/sms-notifications";
+import {notificationJob} from "@/drizzle/schema/notification-job-schema";
 
 type newAppointment = typeof appointment.$inferInsert;
 type newContactMessage = typeof contactMessage.$inferInsert;
@@ -29,33 +31,53 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
         notes: values.notes
     };
 
-    const userAppointmentEmailConfirmation = await sendAppointmentApprovedEmail({appointment: newAppointment})
-    const adminAppointmentEmailNotification = await sendAppointmentNotificationEmail({appointment: newAppointment})
+    const recipients: SmsNotification[] = [
+        {
+            contentSid: process.env.TWILIO_APPOINTMENT_CONFIRMATION_CLIENT_TEMPLATE!,
+            contentVariables: {"1": newAppointment.firstName},
+            messagingServiceSid: process.env.TWILIO_MESSAGING_SERVICE_ID!,
+            to: newAppointment.phone
+        },
+        {
+            contentSid: process.env.TWILIO_APPOINTMENT_CONFIRMATION_ADMIN_TEMPLATE!,
+            messagingServiceSid: process.env.TWILIO_MESSAGING_SERVICE_ID!,
+            to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
+        }
+    ]
 
-    // const message: SmsNotification = {
-    //     body: "A new appointment has been booked. Check your email for more details",
-    //     from: process.env.TWILIO_PHONE_NUMBER!,
-    //     to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
-    // }
-    //
-    // const notification = await createMessage(message)
+    const [clientEmail, adminEmail, ...smsResults] = await Promise.allSettled([
+        sendAppointmentApprovedEmail({appointment: newAppointment}),
+        sendAppointmentNotificationEmail({appointment: newAppointment}),
+        ...recipients.map(recipient => sendSmsNotification(recipient))
+    ])
+
+    const emailResult = (r: PromiseSettledResult<any>) =>
+        r.status === "fulfilled"
+            ? { id: r.value.emailId, error: r.value.emailErrorCode }
+            : { id: null, error: r.reason?.message ?? "Unknown error" };
+
+    // const smsResult = (r: PromiseSettledResult<any>, to: string) =>
+    //     r.status === "fulfilled"
+    //         ? {
+    //             to,
+    //             sid: r.value.sid,
+    //             status: r.value.status,
+    //             errorMessage: r.value.errorMessage ?? null,
+    //             errorCode: r.value.errorCode ?? null,
+    //         }
+    //         : {
+    //             to,
+    //             sid: null,
+    //             status: "failed",
+    //             errorMessage: r.reason?.message ?? "Unknown error",
+    //             errorCode: r.reason?.code ?? null,
+    //         };
 
     return {
         appointmentId: appointmentRow.id,
-        confirmationEmail: {
-            id: userAppointmentEmailConfirmation.emailId,
-            error: userAppointmentEmailConfirmation.emailErrorCode,
-        },
-        notificationEmail: {
-            id: adminAppointmentEmailNotification.emailId,
-            error: adminAppointmentEmailNotification.emailErrorCode,
-        },
-        // smsNotification: {
-        //     sid: notification.sid,
-        //     status: notification.status,
-        //     errorMessage: notification.errorMessage,
-        //     errorCode: notification.errorCode,
-        // }
+        confirmationEmail: emailResult(clientEmail),
+        notificationEmail: emailResult(adminEmail),
+        // smsNotification: smsResults.map((r, i) => smsResult(r, recipients[i].to))
     };
 }
 
@@ -76,32 +98,42 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
         message: values.message
     };
 
-    const userContactMessageEmailNotification = await sendContactMessageConfirmationEmail({contact})
-    const adminContactMessageEmailNotification = await sendContactMessageEmail({contact})
+    const message: SmsNotification = {
+        contentSid: process.env.TWILIO_CONTACT_MESSAGE_NOTIFICATION_ADMIN_TEMPLATE!,
+        messagingServiceSid: process.env.TWILIO_MESSAGING_SERVICE_ID!,
+        to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
+    }
 
-    // const message: SmsNotification = {
-    //     body: "You have a new message from your website. Check your email for more details",
-    //     from: process.env.TWILIO_PHONE_NUMBER!,
-    //     to: process.env.TWILIO_ADMIN_PHONE_NUMBER!
-    // }
-    //
-    // const notification = await createMessage(message)
+    const [clientEmail, adminEmail, smsResults] = await Promise.allSettled([
+        sendContactMessageConfirmationEmail({contact}),
+        sendContactMessageEmail({contact}),
+        sendSmsNotification(message)
+    ])
+
+    const emailResult = (r: PromiseSettledResult<any>) =>
+        r.status === "fulfilled"
+            ? { id: r.value.emailId, error: r.value.emailErrorCode }
+            : { id: null, error: r.reason?.message ?? "Unknown error" };
+
+    // const smsResult = (r: PromiseSettledResult<any>) =>
+    //     r.status === "fulfilled"
+    //         ? {
+    //             sid: r.value.sid,
+    //             status: r.value.status,
+    //             errorMessage: r.value.errorMessage ?? null,
+    //             errorCode: r.value.errorCode ?? null,
+    //         }
+    //         : {
+    //             sid: null,
+    //             status: "failed",
+    //             errorMessage: r.reason?.message ?? "Unknown error",
+    //             errorCode: r.reason?.code ?? null,
+    //         };
 
     return {
         contactMessageId: contactMessageRow.id,
-        emailNotification: {
-            id: adminContactMessageEmailNotification.emailId,
-            error: adminContactMessageEmailNotification.emailErrorCode,
-        },
-        userEmailNotification: {
-            id: userContactMessageEmailNotification.emailId,
-            error: userContactMessageEmailNotification.emailErrorCode,
-        },
-        // smsNotification: {
-        //     sid: notification.sid,
-        //     status: notification.status,
-        //     errorMessage: notification.errorMessage,
-        //     errorCode: notification.errorCode,
-        // }
+        emailNotification: emailResult(adminEmail),
+        userEmailNotification: emailResult(clientEmail),
+        // smsNotification: smsResult(smsResults)
     }
 }
