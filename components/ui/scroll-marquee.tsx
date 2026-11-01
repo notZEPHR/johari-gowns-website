@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useRef, type ReactNode} from "react";
+import {createContext, useContext, useEffect, useRef, type ReactNode} from "react";
 import {cn} from "@/lib/utils";
 
 type ScrollMarqueeProps = {
@@ -13,6 +13,12 @@ type ScrollMarqueeProps = {
 };
 
 const PAUSE_AFTER_INTERACTION = 3000;
+const DRAG_THRESHOLD = 6; // px of horizontal travel before a press becomes a drag
+
+// True inside the duplicate copies that make the loop seamless. Slides can use it to
+// stay out of the tab order so keyboard users only step through each item once.
+const CloneContext = createContext(false);
+export const useIsMarqueeClone = () => useContext(CloneContext);
 
 const wrap = (p: number, loop: number) => (loop > 0 ? ((p % loop) + loop) % loop : p);
 
@@ -39,7 +45,9 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
         let hovered = false;
         let kbFocus = false;
         let visible = true;
-        let dragging = false;
+        let dragging = false;   // pointer is down
+        let dragged = false;    // ...and has moved far enough to count as a drag, not a click
+        let startX = 0;
         let lastX = 0, lastT = 0;
 
         const apply = () => { trackEl.style.transform = `translate3d(${-pos}px,0,0)`; };
@@ -84,16 +92,22 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
 
         // ---- pointer drag (mouse, touch, pen) ----
         const onDown = (e: PointerEvent) => {
+            dragged = false;
             if (e.pointerType === "mouse" && e.button !== 0) return;
-            if ((e.target as HTMLElement).closest("button")) return; // let the arrows handle clicks
+            if ((e.target as HTMLElement).closest("[data-marquee-arrow]")) return; // let the arrows handle clicks
             dragging = true; velocity = 0; remaining = 0;
-            lastX = e.clientX; lastT = e.timeStamp;
-            rootEl.dataset.dragging = "true";
-            rootEl.setPointerCapture(e.pointerId);
+            startX = lastX = e.clientX; lastT = e.timeStamp;
             pause();
         };
         const onMove = (e: PointerEvent) => {
             if (!dragging) return;
+            if (!dragged) {
+                // Capture only once it's clearly a drag, so plain clicks still reach the slides.
+                if (Math.abs(e.clientX - startX) < DRAG_THRESHOLD) return;
+                dragged = true;
+                rootEl.dataset.dragging = "true";
+                rootEl.setPointerCapture(e.pointerId);
+            }
             const dx = e.clientX - lastX;
             const dt = (e.timeStamp - lastT) / 1000;
             pos = wrap(pos - dx, loop);
@@ -107,6 +121,13 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
             delete rootEl.dataset.dragging;
             if (e.timeStamp - lastT > 100) velocity = 0; // held still before release: no fling
             pause();
+        };
+        // A drag that ends over a slide would otherwise also "click" it.
+        const onClickCapture = (e: MouseEvent) => {
+            if (!dragged) return;
+            dragged = false;
+            e.stopPropagation();
+            e.preventDefault();
         };
 
         // ---- horizontal trackpad / shift+wheel ----
@@ -122,7 +143,7 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
 
         // ---- hover / keyboard-focus pausing ----
         const onEnter = (e: PointerEvent) => { if (e.pointerType === "mouse") hovered = true; };
-        const onLeave = () => { hovered = false; };
+        const onLeave = () => { hovered = false; if (!dragged) dragging = false; };
         const onFocusIn = (e: FocusEvent) => { if ((e.target as HTMLElement).matches(":focus-visible")) kbFocus = true; };
         const onFocusOut = (e: FocusEvent) => { if (!rootEl.contains(e.relatedTarget as Node | null)) kbFocus = false; };
 
@@ -130,6 +151,7 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
         rootEl.addEventListener("pointermove", onMove);
         rootEl.addEventListener("pointerup", onUp);
         rootEl.addEventListener("pointercancel", onUp);
+        rootEl.addEventListener("click", onClickCapture, true);
         rootEl.addEventListener("wheel", onWheel, {passive: false});
         rootEl.addEventListener("pointerenter", onEnter);
         rootEl.addEventListener("pointerleave", onLeave);
@@ -144,6 +166,7 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
             rootEl.removeEventListener("pointermove", onMove);
             rootEl.removeEventListener("pointerup", onUp);
             rootEl.removeEventListener("pointercancel", onUp);
+            rootEl.removeEventListener("click", onClickCapture, true);
             rootEl.removeEventListener("wheel", onWheel);
             rootEl.removeEventListener("pointerenter", onEnter);
             rootEl.removeEventListener("pointerleave", onLeave);
@@ -169,7 +192,7 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
                 className,
             )}
         >
-            <button type="button" aria-label={`Scroll ${label} back`} onClick={() => nudgeRef.current(-1)} className={cn(arrow, "left-2")}>
+            <button type="button" data-marquee-arrow aria-label={`Scroll ${label} back`} onClick={() => nudgeRef.current(-1)} className={cn(arrow, "left-2")}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
 
@@ -181,12 +204,12 @@ const ScrollMarquee = ({children, label, speed = 40, reverse = false, repeat = 4
                         aria-hidden={i > 0 ? true : undefined}
                         className="flex shrink-0 gap-6 pr-6"
                     >
-                        {children}
+                        <CloneContext value={i > 0}>{children}</CloneContext>
                     </div>
                 ))}
             </div>
 
-            <button type="button" aria-label={`Scroll ${label} forward`} onClick={() => nudgeRef.current(1)} className={cn(arrow, "right-2")}>
+            <button type="button" data-marquee-arrow aria-label={`Scroll ${label} forward`} onClick={() => nudgeRef.current(1)} className={cn(arrow, "right-2")}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
         </div>
