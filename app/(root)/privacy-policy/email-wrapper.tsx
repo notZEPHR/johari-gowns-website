@@ -6,7 +6,7 @@ import {
     appointmentEmail,
     appointmentNotificationEmail,
     contactMessageConfirmationEmail,
-    contactMessageEmail
+    contactMessageEmail, getEmailDetails
 } from "@/lib/actions/emails";
 import {Appointment, ContactMessage, MessageSubject, SmsNotification} from "@/types/utils";
 import {sendSmsNotification} from "@/lib/actions/sms-notifications";
@@ -15,8 +15,8 @@ const EmailWrapper = () => {
     const appointment: Omit<Appointment, "id"> = {
         firstName: "Zachariah",
         lastName: " Benjamin",
-        // email: "zakariabenjamen@gmail.com",
-        email: "admin@joharigowns.com",
+        email: "zakariarodrick69@gmail.com",
+        // email: "admin@joharigowns.com",
         phone: "(074)-271-8787",
         date: "Saturday, 09 October 2026",
         time: "10:00 AM",
@@ -47,6 +47,7 @@ const EmailWrapper = () => {
             <Button className="btn btn-solid" onClick={() => contactMessageEmail(contact)}>Send Contact Message Email</Button>
             <Button className="btn btn-solid" onClick={() => contactMessageConfirmationEmail(contact)}>Send Contact Message Confirmation Email</Button>
             <Button className="btn btn-solid" onClick={() =>sendSmsNotification(message)}>Send SMS Notification</Button>
+            <Button className="btn btn-solid" onClick={() =>getEmailDetails("b19e8c9e-394d-4e16-a553-f2b7eb9d904d")}>Fetch email details</Button>
         </div>
     )
 }

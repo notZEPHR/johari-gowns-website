@@ -42,7 +42,6 @@ const CollectionMarquee = () => {
             <ImageLightbox
                 open={open}
                 onOpenChange={setOpen}
-                // keep the image mounted until the close animation finishes
                 onOpenChangeComplete={isOpen => { if (!isOpen) setSelected(null); }}
                 src={selected?.image}
                 alt={selected ? dressAlt(selected) : undefined}

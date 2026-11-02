@@ -8,7 +8,26 @@ import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-mes
 
 
 export const appointmentEmail = async (appointment: Omit<Appointment, "id">) => {
-    await sendAppointmentApprovedEmail({appointment})
+    const response = await sendAppointmentApprovedEmail({appointment})
+    console.log({response})
+}
+
+export const getEmailDetails = async (messageId: string) => {
+    const res = await fetch(
+        `https://api.postmarkapp.com/messages/outbound/opens/${messageId}?count=10&offset=0`,
+        {
+            headers: {
+                Accept: "application/json",
+                "X-Postmark-Server-Token": process.env.POSTMARK_SERVER_TOKEN!
+            },
+        }
+    )
+
+    if (!res.ok) {
+        throw new Error(`Postmark error ${res.status}: ${await res.text()}`);
+    }
+
+    await res.json()
 }
 
 export const appointmentNotificationEmail = async (appointment: Omit<Appointment, "id">) => {

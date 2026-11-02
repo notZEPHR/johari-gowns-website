@@ -14,7 +14,7 @@ const NavBar = () => {
         // { name: "Designers", href: "/#designers" },
         { name: "Gallery", href: "/#collection" },
         { name: "Appointments", href: "/#appointments" },
-        { name: "About Us", href: "/#about-us" },
+        // { name: "About Us", href: "/#about-us" },
         { name: "Contact Us", href: "/contact-us" },
     ]
 
@@ -46,20 +46,12 @@ const NavBar = () => {
                 }
             >
                 <div className="wrap nav-inner">
-                    <div className="flex items-center gap-5">
-                        <Image
-                            src='/images/logo.png'
-                            alt="Johari Gowns Logo"
-                            width={60}
-                            height={60}
-                        />
-                        <Link
-                            href="/#hero"
-                            className="logo"
-                        >
-                            Johari Gowns
-                        </Link>
-                    </div>
+                    <Link
+                        href="/#hero"
+                        className="logo"
+                    >
+                        Johari Gowns
+                    </Link>
 
                     <ul className="nav-links">
                         {links.map((link) => (

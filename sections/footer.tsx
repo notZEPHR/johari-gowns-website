@@ -6,8 +6,7 @@ const Footer = () => {
             <div className="wrap footer-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-15">
                 <div className="footer-brand">
                     <span className="logo">Johari Gowns</span>
-                    <p className="footer-description">A private bridal atelier. Twelve gowns became a few hundred, but the appointment stayed the same
-                        size.</p>
+                    <p className="footer-description">A precious gem deservers a remarkable gown.</p>
                 </div>
 
                 <div>
@@ -17,7 +16,7 @@ const Footer = () => {
                         {/*<li><Link className="footer-nav" href="/#designers">Designers</Link></li>*/}
                         <li><Link className="footer-nav" href="/#collection">Gallery</Link></li>
                         <li><Link className="footer-nav" href="/#appointments">Appointments</Link></li>
-                        <li><Link className="footer-nav" href="/#about-us">About Us</Link></li>
+                        {/*<li><Link className="footer-nav" href="/#about-us">About Us</Link></li>*/}
                         <li><Link className="footer-nav" href="/contact-us">Contact Us</Link></li>
                     </ul>
                 </div>
@@ -35,7 +34,7 @@ const Footer = () => {
                 </div>
 
                 <div>
-                    <h5 className="footer-heading">Stay in the loop</h5>
+                    <h5 className="footer-heading">Contact Us</h5>
                     <ul className="footer-lists">
                         <li><Link href="tel:+13088704287">+1 (308) 870-4287</Link></li>
                         <li><Link href="mailto:support@joharigowns.com">support@joharigowns.com</Link></li>

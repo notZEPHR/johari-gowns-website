@@ -16,7 +16,7 @@ const OurStory = () => {
 
                     <div className="about-hero-content">
                     <span className="about-eyebrow">
-                        ABOUT JOHARI
+                        OUR STORY
                     </span>
 
                         <h2 className="about-hero-heading">

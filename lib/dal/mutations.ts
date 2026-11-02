@@ -8,7 +8,7 @@ import {sendAppointmentNotificationEmail} from "@/lib/emails/send-appointment-no
 import {sendContactMessageEmail} from "@/lib/emails/send-contact-message-email";
 import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-message-confirmation-email";
 import {sendSmsNotification} from "@/lib/actions/sms-notifications";
-import {notificationJob} from "@/drizzle/schema/notification-job-schema";
+import {emailResult, recordEmail} from "@/lib/emails/record-email";
 
 type newAppointment = typeof appointment.$inferInsert;
 type newContactMessage = typeof contactMessage.$inferInsert;
@@ -51,10 +51,20 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
         ...recipients.map(recipient => sendSmsNotification(recipient))
     ])
 
-    const emailResult = (r: PromiseSettledResult<any>) =>
-        r.status === "fulfilled"
-            ? { id: r.value.emailId, error: r.value.emailErrorCode }
-            : { id: null, error: r.reason?.message ?? "Unknown error" };
+    await Promise.all([
+        recordEmail({
+            result: clientEmail,
+            recipient: values.email,
+            emailType: "appointment_customer",
+            appointmentId: appointmentRow.id,
+        }),
+        recordEmail({
+            result: adminEmail,
+            recipient: process.env.POSTMARK_ADMIN_EMAIL!,
+            emailType: "appointment_admin",
+            appointmentId: appointmentRow.id,
+        }),
+    ]);
 
     // const smsResult = (r: PromiseSettledResult<any>, to: string) =>
     //     r.status === "fulfilled"
@@ -110,10 +120,20 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
         sendSmsNotification(message)
     ])
 
-    const emailResult = (r: PromiseSettledResult<any>) =>
-        r.status === "fulfilled"
-            ? { id: r.value.emailId, error: r.value.emailErrorCode }
-            : { id: null, error: r.reason?.message ?? "Unknown error" };
+    await Promise.all([
+        recordEmail({
+            result: clientEmail,
+            recipient: values.email,
+            emailType: "contact_customer",
+            appointmentId: contactMessageRow.id,
+        }),
+        recordEmail({
+            result: adminEmail,
+            recipient: process.env.POSTMARK_ADMIN_EMAIL!,
+            emailType: "contact_admin",
+            appointmentId: contactMessageRow.id,
+        }),
+    ]);
 
     // const smsResult = (r: PromiseSettledResult<any>) =>
     //     r.status === "fulfilled"

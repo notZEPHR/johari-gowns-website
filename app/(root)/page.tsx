@@ -14,7 +14,7 @@ const Page = () => {
             {/*<Designers/>*/}
             <Collection/>
             <Appointments/>
-            <AboutUs/>
+            {/*<AboutUs/>*/}
         </div>
     )
 }

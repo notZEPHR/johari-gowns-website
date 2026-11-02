@@ -19,6 +19,10 @@ export const normalizePhoneNumber = (value: string) => {
     return value.replace(/\D/g, "");
 }
 
+export const normalizeEmail = (value: string) => {
+    return value.toLowerCase().trim();
+}
+
 export const slotsForDate = (date: Date, businessHours: BusinessHours[]) => {
     const dow = date.getDay()
     return businessHours
