@@ -10,8 +10,9 @@ export const POST = async (req: NextRequest) => {
         return new NextResponse("Unauthorized", { status: 401 });
     }
 
+    let event: any
     try {
-        const event = await req.json();
+        event = await req.json();
 
         switch (event.RecordType) {
             case "SpamComplaint":
@@ -34,7 +35,7 @@ export const POST = async (req: NextRequest) => {
                             spamComplainedAt: new Date(event.BouncedAt),
                             changedAt: new Date(event.BouncedAt),
                         },
-                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${new Date(event.BouncedAt).toISOString()}::timestampz`,
+                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${new Date(event.BouncedAt).toISOString()}::timestamptz`,
                     });
                 break;
             case "SubscriptionChange":
@@ -55,7 +56,7 @@ export const POST = async (req: NextRequest) => {
                             lastEventType: "SubscriptionChange",
                             changedAt: new Date(event.ChangedAt),
                         },
-                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${new Date(event.ChangedAt).toISOString()}::timestampz`,
+                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${new Date(event.ChangedAt).toISOString()}::timestamptz`,
                     });
                 break;
             default:
@@ -64,7 +65,7 @@ export const POST = async (req: NextRequest) => {
 
         return NextResponse.json({ ok: true });
     } catch (err) {
-        console.error("Postmark addresses webhook failed", err);
+        console.error("Postmark addresses webhook failed", err, JSON.stringify(event));
         return new NextResponse("Error", { status: 500 });
     }
 }

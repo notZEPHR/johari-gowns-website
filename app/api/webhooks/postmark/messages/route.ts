@@ -13,8 +13,9 @@ export const POST = async (req: NextRequest) => {
         return new NextResponse("Unauthorized", { status: 401 });
     }
 
+    let event: any
     try {
-        const event = await req.json();
+        event = await req.json();
 
         switch (event.RecordType) {
             case "Delivery":
@@ -52,7 +53,7 @@ export const POST = async (req: NextRequest) => {
                     .onConflictDoUpdate({
                         target,
                         set: {
-                            openedAt: sql`coalesce(${emailMessage.openedAt}, ${openedAt.toISOString()}::timestampz)`,
+                            openedAt: sql`coalesce(${emailMessage.openedAt}, ${openedAt.toISOString()}::timestamptz)`,
                             status: sql`case when ${emailMessage.status} = 'bounced' then ${emailMessage.status} else 'opened' end`,
                         },
                     });
@@ -64,7 +65,7 @@ export const POST = async (req: NextRequest) => {
                     .insert(emailMessage)
                     .values({
                         messageId: event.MessageID,
-                        recipient: normalizeEmail(event.Recipient),
+                        recipient: normalizeEmail(event.Email),
                         sender: event.From,
                         status: "bounced",
                         typeCode: event.TypeCode,
@@ -89,7 +90,7 @@ export const POST = async (req: NextRequest) => {
                 await db
                     .insert(emailAddressStatus)
                     .values({
-                        email: normalizeEmail(event.Recipient),
+                        email: normalizeEmail(event.Email),
                         inactive: event.Inactive ?? false,
                         canActivate: event.CanActivate ?? false,
                         lastEventType: "Bounce",
@@ -103,7 +104,7 @@ export const POST = async (req: NextRequest) => {
                             lastEventType: "Bounce",
                             changedAt: bouncedAt,
                         },
-                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${bouncedAt.toISOString()}::timestampz`,
+                        setWhere: sql`${emailAddressStatus.changedAt} is null or ${emailAddressStatus.changedAt} <= ${bouncedAt.toISOString()}::timestamptz`,
                     });
                 break;
             default:
@@ -112,7 +113,7 @@ export const POST = async (req: NextRequest) => {
 
         return NextResponse.json({ ok: true });
     } catch (err) {
-        console.error("Postmark messages webhook failed", err);
+        console.error("Postmark messages webhook failed", err, JSON.stringify(event));
         return new NextResponse("Error", { status: 500 });
     }
 }
