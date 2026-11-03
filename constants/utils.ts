@@ -175,17 +175,17 @@ export const dresses: DressPiece[] = [
     },
     {
         id: "sc5354",
-        image: "/images/bridal/sc5354.jpeg",
+        image: "/images/bridal/b-sc5354.jpg",
         category: 'bridal',
     },
     {
         id: "sc5371",
-        image: "/images/bridal/sc5371.jpeg",
+        image: "/images/bridal/b-sc5371.jpg",
         category: 'bridal',
     },
     {
         id: "sc5378",
-        image: "/images/bridal/sc5378.jpeg",
+        image: "/images/bridal/b-sc5378.jpg",
         category: 'bridal',
     },
     {
@@ -200,37 +200,37 @@ export const dresses: DressPiece[] = [
     },
     {
         id: "7D7005",
-        image: "/images/prom/7D7005.png",
+        image: "/images/prom/p-7D7005.jpg",
         category: 'prom',
     },
     {
         id: "7G7007",
-        image: "/images/prom/7G7007.png",
+        image: "/images/prom/p-7G7007.jpg",
         category: 'prom',
     },
     {
         id: "8P1002",
-        image: "/images/prom/8P1002.png",
+        image: "/images/prom/p-8P1002.jpg",
         category: 'prom',
     },
     {
         id: "8S1003",
-        image: "/images/prom/8S1003.png",
+        image: "/images/prom/p-8S1003.jpg",
         category: 'prom',
     },
     {
         id: "9PB010C",
-        image: "/images/prom/9PB010C.png",
+        image: "/images/prom/p-9PB010C.jpg",
         category: 'prom',
     },
     {
         id: "72009",
-        image: "/images/prom/72009.png",
+        image: "/images/prom/p-72009.png",
         category: 'prom',
     },
     {
         id: "SC7398GRN",
-        image: "/images/prom/SC7398GRN.jpeg",
+        image: "/images/prom/p-SC7398GRN.jpg",
         category: 'prom',
     },
 ];
