@@ -2,6 +2,8 @@
 
 import type {ReactNode} from "react";
 
+export type SmsType = "appointment_customer" | "appointment_admin" | "contact_admin";
+
 export type BusinessHours = {
     dayOfWeek: number;
     timeSlot: string

@@ -9,6 +9,7 @@ import {sendContactMessageEmail} from "@/lib/emails/send-contact-message-email";
 import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-message-confirmation-email";
 import {sendSmsNotification} from "@/lib/actions/sms-notifications";
 import {emailResult, recordEmail} from "@/lib/emails/record-email";
+import {recordSms} from "@/lib/sms/record-sms";
 
 type newAppointment = typeof appointment.$inferInsert;
 type newContactMessage = typeof contactMessage.$inferInsert;
@@ -64,30 +65,25 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
             emailType: "appointment_admin",
             appointmentId: appointmentRow.id,
         }),
+        recordSms({
+            result: smsResults[0],
+            smsType: "appointment_customer",
+            contentVariables: recipients[0].contentVariables,
+            contentSid: recipients[0].contentSid,
+            appointmentId: appointmentRow.id,
+        }),
+        recordSms({
+            result: smsResults[1],
+            smsType: "appointment_admin",
+            contentSid: recipients[1].contentSid,
+            appointmentId: appointmentRow.id,
+        })
     ]);
-
-    // const smsResult = (r: PromiseSettledResult<any>, to: string) =>
-    //     r.status === "fulfilled"
-    //         ? {
-    //             to,
-    //             sid: r.value.sid,
-    //             status: r.value.status,
-    //             errorMessage: r.value.errorMessage ?? null,
-    //             errorCode: r.value.errorCode ?? null,
-    //         }
-    //         : {
-    //             to,
-    //             sid: null,
-    //             status: "failed",
-    //             errorMessage: r.reason?.message ?? "Unknown error",
-    //             errorCode: r.reason?.code ?? null,
-    //         };
 
     return {
         appointmentId: appointmentRow.id,
         confirmationEmail: emailResult(clientEmail),
         notificationEmail: emailResult(adminEmail),
-        // smsNotification: smsResults.map((r, i) => smsResult(r, recipients[i].to))
     };
 }
 
@@ -133,27 +129,17 @@ export const insertContactMessage = async (values: Omit<ContactMessage, "id">) =
             emailType: "contact_admin",
             appointmentId: contactMessageRow.id,
         }),
+        recordSms({
+            result: smsResults,
+            smsType: "appointment_customer",
+            contentSid: message.contentSid,
+            appointmentId: contactMessageRow.id,
+        }),
     ]);
-
-    // const smsResult = (r: PromiseSettledResult<any>) =>
-    //     r.status === "fulfilled"
-    //         ? {
-    //             sid: r.value.sid,
-    //             status: r.value.status,
-    //             errorMessage: r.value.errorMessage ?? null,
-    //             errorCode: r.value.errorCode ?? null,
-    //         }
-    //         : {
-    //             sid: null,
-    //             status: "failed",
-    //             errorMessage: r.reason?.message ?? "Unknown error",
-    //             errorCode: r.reason?.code ?? null,
-    //         };
 
     return {
         contactMessageId: contactMessageRow.id,
         emailNotification: emailResult(adminEmail),
         userEmailNotification: emailResult(clientEmail),
-        // smsNotification: smsResult(smsResults)
     }
 }

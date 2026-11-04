@@ -43,6 +43,13 @@
       "when": 1793650179593,
       "tag": "0005_cheerful_photon",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793832304142,
+      "tag": "0006_volatile_lockheed",
+      "breakpoints": true
     }
   ]
 }
