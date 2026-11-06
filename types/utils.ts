@@ -2,7 +2,7 @@
 
 import type {ReactNode} from "react";
 
-export type SmsType = "appointment_customer" | "appointment_admin" | "contact_admin";
+export type SmsType = "appointment_customer" | "appointment_admin" | "contact_admin" | "appointment_reminder";
 
 export type BusinessHours = {
     dayOfWeek: number;

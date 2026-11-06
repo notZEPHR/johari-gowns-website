@@ -12,13 +12,13 @@ const Appointments = () => {
                         {/*<div className="kicker"><span className="num">02</span><span className="rule"></span>Appointments</div>*/}
                         <h2 className="section-heading appt-info-heading">Book your appointment.</h2>
                         <p className="section-description">
-                            Appointments run 90 minutes and are limited to one bride at a time — book a few weeks ahead
+                            Appointments run 120 minutes and are limited to one bride at a time — book a few weeks ahead
                             where you can, especially on Saturdays.
                         </p>
                         <ul className="appt-list">
                             <li className="appt-list-item">
                                 <Clock size={20} stroke="var(--color-accent)" strokeWidth={1.5}/>
-                                <span className="section-description"><strong>90 minutes</strong>, one on one with your stylist.</span>
+                                <span className="section-description"><strong>120 minutes</strong>, one on one with your stylist.</span>
                             </li>
                             <li className="appt-list-item">
                                 <Calendar size={20} stroke="var(--color-accent)" strokeWidth={1.5}/>

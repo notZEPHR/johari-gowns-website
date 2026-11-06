@@ -10,6 +10,7 @@ import {sendContactMessageConfirmationEmail} from "@/lib/emails/send-contact-mes
 import {sendSmsNotification} from "@/lib/actions/sms-notifications";
 import {emailResult, recordEmail} from "@/lib/emails/record-email";
 import {recordSms} from "@/lib/sms/record-sms";
+import {scheduleAppointmentReminder} from "@/lib/reminders";
 
 type newAppointment = typeof appointment.$inferInsert;
 type newContactMessage = typeof contactMessage.$inferInsert;
@@ -21,6 +22,12 @@ export const insertAppointment = async (values: Omit<Appointment, "id">) => {
         .returning({ id: appointment.id })
 
     if (!appointmentRow) throw new Error("Failed to create appointment");
+
+    await scheduleAppointmentReminder({
+        appointmentId: appointmentRow.id,
+        date: values.date,
+        time: values.time,
+    })
 
     const newAppointment: newAppointment = {
         firstName: values.firstName,

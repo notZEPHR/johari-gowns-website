@@ -93,6 +93,7 @@ const AppointmentForm = () => {
                                                 aria-label="first name"
                                                 aria-invalid={fieldState.invalid}
                                                 aria-describedby={fieldState.invalid ? "first-name-error" : undefined}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="first-name-error" errors={[fieldState.error]}/>
@@ -118,6 +119,7 @@ const AppointmentForm = () => {
                                                 aria-label="last name"
                                                 aria-invalid={fieldState.invalid}
                                                 aria-describedby={fieldState.invalid ? "last-name-error" : undefined}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="last-name-error" errors={[fieldState.error]}/>
@@ -145,6 +147,7 @@ const AppointmentForm = () => {
                                                 aria-label="email"
                                                 aria-invalid={fieldState.invalid}
                                                 aria-describedby={fieldState.invalid ? "email-error" : undefined}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="email-error" errors={[fieldState.error]}/>
@@ -172,6 +175,7 @@ const AppointmentForm = () => {
                                                 aria-label="phone number"
                                                 aria-invalid={fieldState.invalid}
                                                 aria-describedby={fieldState.invalid ? "phone-error" : undefined}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="phone-error" errors={[fieldState.error]}/>
@@ -193,6 +197,7 @@ const AppointmentForm = () => {
                                             <DatePicker
                                                 value={field.value}
                                                 onChange={field.onChange}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="date-error" errors={[fieldState.error]}/>
@@ -213,6 +218,7 @@ const AppointmentForm = () => {
                                                 value={field.value}
                                                 onChange={field.onChange}
                                                 date={watch("date")}
+                                                disabled={isPending}
                                             />
                                             {fieldState.invalid && (
                                                 <FieldError id="time-error" errors={[fieldState.error]}/>
@@ -233,6 +239,7 @@ const AppointmentForm = () => {
                                         <Textarea
                                             {...field}
                                             placeholder="Wedding date, styles, guests joining you..."
+                                            disabled={isPending}
                                             className="py-5.75 bg-white rounded-[5px] justify-start text-(--color-ink) border border-(--color-line) placeholder:text-[0.8rem]"/>
                                         {fieldState.invalid && (
                                             <FieldError id="notes-error" errors={[fieldState.error]}/>
@@ -249,6 +256,7 @@ const AppointmentForm = () => {
                                         <Checkbox
                                             id="marketingSmsConsent"
                                             checked={field.value ?? false}
+                                            disabled={isPending}
                                             onCheckedChange={(checked) =>
                                                 field.onChange(checked)
                                             }
@@ -276,6 +284,7 @@ const AppointmentForm = () => {
                                         <Checkbox
                                             id="termsConsent"
                                             checked={field.value ?? false}
+                                            disabled={isPending}
                                             onCheckedChange={(checked) =>
                                                 field.onChange(checked)
                                             }

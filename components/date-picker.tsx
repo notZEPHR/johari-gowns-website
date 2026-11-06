@@ -14,11 +14,12 @@ import {DATE_FORMAT} from "@/constants/utils";
 type DatePickerProps = {
     value?: string;
     onChange: (date: string) => void;
-    disabled?: Matcher[];
+    disabled?: boolean;
+    disabledDates?: Matcher[];
 };
 
 
-const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
+const DatePicker = ({ value, onChange, disabled, disabledDates }: DatePickerProps) => {
     const [calendarOpen, setCalendarOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(new Date());
 
@@ -48,6 +49,7 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
     return (
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
             <PopoverTrigger
+                disabled={disabled}
                 render={
                     <Button
                         variant="outline"
@@ -74,7 +76,7 @@ const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
                         disabled={[
                             { before: today },
                             isFullyBooked,
-                            ...(disabled ?? [])
+                            ...(disabledDates ?? [])
                         ]}
                     />
                     {(countsPending || countsFetching) && (

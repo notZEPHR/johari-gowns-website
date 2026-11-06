@@ -7,9 +7,10 @@ type TimePickerProps = {
     value?: string;
     onChange: (value: string) => void;
     date?: string;
+    disabled?: boolean;
 };
 
-const TimePicker = ({ value, onChange, date }: TimePickerProps) => {
+const TimePicker = ({ value, onChange, date, disabled }: TimePickerProps) => {
     const { data: bookedTimes = [], isFetching: timesFetching } = useQuery({
         queryKey: ["appointments", "times", date],
         queryFn: () => getBookedTimesForDateAction(date),
@@ -32,7 +33,7 @@ const TimePicker = ({ value, onChange, date }: TimePickerProps) => {
             value={value}
             onValueChange={(v) => v && onChange(v)}
         >
-            <SelectTrigger disabled={!date || timesFetching} className="py-5.75 bg-white rounded-[5px] justify-start text-(--color-ink) border border-(--color-line) cursor-pointer">
+            <SelectTrigger disabled={disabled || !date || timesFetching} className="py-5.75 bg-white rounded-[5px] justify-start text-(--color-ink) border border-(--color-line) cursor-pointer">
                 <SelectValue className="text-[0.8rem]" placeholder={!date ? "Pick a date first" : timesFetching ? "Checking availability..." : "Select time"} />
             </SelectTrigger>
             <SelectContent className="pl-4 rounded-[5px]" alignItemWithTrigger={false} align="center">

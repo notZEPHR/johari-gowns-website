@@ -28,8 +28,8 @@ const Footer = () => {
                     </address>
                     <div className="footer-hours">
                         <div><span>Sun – Tue</span><span>Closed</span></div>
-                        <div><span>Wed – Fri</span><span>6 pm - 7 pm</span></div>
-                        <div><span>Saturday</span><span>10 am – 4 pm</span></div>
+                        <div><span>Wed – Fri</span><span>6 pm - 8 pm</span></div>
+                        <div><span>Saturday</span><span>10 am – 6 pm</span></div>
                     </div>
                 </div>
 

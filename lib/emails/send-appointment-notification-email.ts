@@ -15,9 +15,7 @@ interface AppointmentNotificationEmailData {
         lastName: string;
         email: string;
         phone?: string | null;
-        /** Already formatted for display, e.g. "Saturday, 18 October 2026" */
         date: string;
-        /** Already formatted for display, e.g. "10:00 AM - 11:30 AM" */
         time: string;
         notes?: string | null;
     };
