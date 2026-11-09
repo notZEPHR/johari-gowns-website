@@ -2,6 +2,9 @@ import {Designer, DressPiece} from "@/types/utils";
 
 export const DATE_FORMAT = "yyyy-MM-dd";
 
+// Number of calendar months (including the current one) open for booking.
+export const BOOKING_WINDOW_MONTHS = 3;
+
 export const designers: Designer[] = [
     {
         id: "justin-alexander",

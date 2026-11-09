@@ -234,7 +234,7 @@ const AppointmentForm = () => {
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
                                         <FieldLabel htmlFor="notes" className="field-label">
-                                            Preferred Time
+                                            Additional Notes
                                         </FieldLabel>
                                         <Textarea
                                             {...field}

@@ -8,7 +8,7 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {Calendar} from "@/components/ui/calendar";
 import {useQuery} from "@tanstack/react-query";
 import {getBookedCountsForMonthAction, getBusinessHoursAction} from "@/lib/actions/queries";
-import {capacityForDate, parseDate} from "@/lib/utils";
+import {capacityForDate, getBookingWindow, parseDate} from "@/lib/utils";
 import {DATE_FORMAT} from "@/constants/utils";
 
 type DatePickerProps = {
@@ -44,6 +44,8 @@ const DatePicker = ({ value, onChange, disabled, disabledDates }: DatePickerProp
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    const { start: windowStart, endMonth: windowEnd, lastBookableDay } = getBookingWindow(today);
+
     const selectedDate = parseDate(value);
 
     return (
@@ -66,6 +68,8 @@ const DatePicker = ({ value, onChange, disabled, disabledDates }: DatePickerProp
                         mode="single"
                         month={visibleMonth}
                         onMonthChange={setVisibleMonth}
+                        startMonth={windowStart}
+                        endMonth={windowEnd}
                         selected={selectedDate}
                         onSelect={(selectedDate) => {
                             if (!selectedDate) return;
@@ -75,6 +79,7 @@ const DatePicker = ({ value, onChange, disabled, disabledDates }: DatePickerProp
                         }}
                         disabled={[
                             { before: today },
+                            { after: lastBookableDay },
                             isFullyBooked,
                             ...(disabledDates ?? [])
                         ]}

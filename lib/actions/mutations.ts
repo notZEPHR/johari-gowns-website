@@ -2,10 +2,15 @@
 
 import {Appointment, ContactMessage} from "@/types/utils";
 import {insertAppointment, insertContactMessage} from "@/lib/dal/mutations";
-import {normalizePhoneNumber} from "@/lib/utils";
+import {isWithinBookingWindow, normalizePhoneNumber} from "@/lib/utils";
 
 export const createAppointment = async (values: Omit<Appointment, "id">) => {
     try {
+        // 1-day grace absorbs timezone differences between the client and server.
+        if (!isWithinBookingWindow(values.date, 1)) {
+            throw new Error(`Appointment date ${values.date} is outside the booking window`);
+        }
+
         const payload = {
             ...values,
             phone: normalizePhoneNumber(values.phone),

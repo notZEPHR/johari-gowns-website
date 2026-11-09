@@ -1,4 +1,6 @@
 import {z} from "zod";
+import {isWithinBookingWindow} from "@/lib/utils";
+import {BOOKING_WINDOW_MONTHS} from "@/constants/utils";
 
 export const AppointmentSchema = z.object({
     firstName: z
@@ -22,7 +24,8 @@ export const AppointmentSchema = z.object({
 
     date: z
         .string()
-        .min(1, "Please choose a preferred date"),
+        .min(1, "Please choose a preferred date")
+        .refine((v) => isWithinBookingWindow(v), `Please choose a date within the next ${BOOKING_WINDOW_MONTHS} months`),
 
     time: z
         .string()

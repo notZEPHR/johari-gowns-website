@@ -1,6 +1,6 @@
 import {BusinessHours} from "@/types/utils";
-import {parse} from "date-fns";
-import {DATE_FORMAT} from "@/constants/utils";
+import {addDays, addMonths, endOfMonth, isAfter, isBefore, isValid, parse, startOfDay, startOfMonth, subDays} from "date-fns";
+import {BOOKING_WINDOW_MONTHS, DATE_FORMAT} from "@/constants/utils";
 
 export { cn } from "cn"
 
@@ -44,3 +44,27 @@ const formatTimeLabel = (time: string) => {
 export const parseDate = (v?: string) => (v ? parse(v, DATE_FORMAT, new Date()) : undefined)
 
 export const parseDateString = (v: string) => parse(v, DATE_FORMAT, new Date());
+
+/**
+ * Rolling booking window: the current month plus the next
+ * (BOOKING_WINDOW_MONTHS - 1) months, e.g. Nov -> Nov, Dec, Jan.
+ */
+export const getBookingWindow = (now: Date = new Date()) => {
+    const start = startOfMonth(now);
+    const endMonth = startOfMonth(addMonths(now, BOOKING_WINDOW_MONTHS - 1));
+    return { start, endMonth, lastBookableDay: endOfMonth(endMonth) };
+}
+
+/**
+ * Checks a "yyyy-MM-dd" string falls between today and the last bookable day.
+ * `graceDays` widens both ends to absorb client/server timezone differences.
+ */
+export const isWithinBookingWindow = (value: string, graceDays = 0, now: Date = new Date()) => {
+    const date = parseDateString(value);
+    if (!isValid(date)) return false;
+
+    const earliest = startOfDay(subDays(now, graceDays));
+    const { lastBookableDay } = getBookingWindow(addDays(now, graceDays));
+
+    return !isBefore(date, earliest) && !isAfter(date, lastBookableDay);
+}
