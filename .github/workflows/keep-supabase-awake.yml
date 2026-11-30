@@ -1,0 +1,26 @@
+name: Keep Supabase Awake
+
+# The free-tier Supabase dev project pauses after 7 days of insufficient
+# activity. Per Supabase docs, "a few user requests to the database each day"
+# is what keeps a project active — so this runs twice a day and issues a few
+# queries per run, rather than a token ping once or twice a week.
+
+on:
+  schedule:
+    - cron: '0 6,18 * * *'    # 06:00 and 18:00 UTC, every day
+  workflow_dispatch: {}        # allow manual runs (also re-arms the schedule)
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database
+        env:
+          # Direct connection string (port 5432) for the dev project.
+          DATABASE_URL: ${{ secrets.SUPABASE_KEEPALIVE_URL }}
+          PGSSLMODE: require
+        # A few separate queries so the day clears Supabase's activity bar.
+        run: |
+          for i in 1 2 3; do
+            psql "$DATABASE_URL" -c "select 1;"
+          done

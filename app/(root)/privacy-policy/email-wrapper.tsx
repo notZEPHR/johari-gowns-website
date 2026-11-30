@@ -12,15 +12,23 @@ import {Appointment, ContactMessage, MessageSubject, SmsNotification} from "@/ty
 import {sendSmsNotification} from "@/lib/actions/sms-notifications";
 
 const EmailWrapper = () => {
-    const appointment: Omit<Appointment, "id"> = {
-        firstName: "Zachariah",
-        lastName: " Benjamin",
-        email: "zakariarodrick69@gmail.com",
-        // email: "admin@joharigowns.com",
-        phone: "(074)-271-8787",
-        date: "Saturday, 09 October 2026",
-        time: "10:00 AM",
-        notes: "I will be arriving with two guest"
+    const adminAppointment: Omit<Appointment, "id"> = {
+        firstName: "Faith",
+        lastName: "Dixie",
+        email: "faithdixiemhead@yahoo.com",
+        phone: "(936)-546-1946",
+        date: "2026-11-27",
+        time: "10:00",
+    };
+
+    const clientAppointment: Omit<Appointment, "id"> = {
+        firstName: "Faith",
+        lastName: "Dixie",
+        // email: "faithdixiemhead@yahoo.com",
+        email: "zakariabenjamen@gmail.com",
+        phone: "(936)-546-1946",
+        date: "2026-11-27",
+        time: "10:00",
     };
 
     const contact: Omit<ContactMessage, "id"> = {
@@ -35,19 +43,19 @@ const EmailWrapper = () => {
 
     const message: SmsNotification = {
         contentSid: "HX19110a0752a4ffc9921ea13fe5eed40b",
-        contentVariables: {"1": "Owen"},
+        contentVariables: {"1": "Faith"},
         messagingServiceSid: "MG38ecf460dbfe4035bb7b0974c5486348",
-        to: "+14692466072"
+        to: "+19718257208"
     }
 
     return (
         <div className="wrap section">
-            <Button className="btn btn-solid" onClick={() => appointmentEmail(appointment)}>Send Appointment Email</Button>
-            <Button className="btn btn-solid" onClick={() => appointmentNotificationEmail(appointment)}>Send Appointment Notification Email</Button>
+            <Button className="btn btn-solid" onClick={() => appointmentEmail(clientAppointment)}>Send Appointment Email</Button>
+            <Button className="btn btn-solid" onClick={() => appointmentNotificationEmail(adminAppointment)}>Send Appointment Notification Email</Button>
             <Button className="btn btn-solid" onClick={() => contactMessageEmail(contact)}>Send Contact Message Email</Button>
-            <Button className="btn btn-solid" onClick={() => contactMessageConfirmationEmail(contact)}>Send Contact Message Confirmation Email</Button>
+            {/*<Button className="btn btn-solid" onClick={() => contactMessageConfirmationEmail(contact)}>Send Contact Message Confirmation Email</Button>*/}
             <Button className="btn btn-solid" onClick={() =>sendSmsNotification(message)}>Send SMS Notification</Button>
-            <Button className="btn btn-solid" onClick={() =>getEmailDetails("b19e8c9e-394d-4e16-a553-f2b7eb9d904d")}>Fetch email details</Button>
+            {/*<Button className="btn btn-solid" onClick={() =>getEmailDetails("b19e8c9e-394d-4e16-a553-f2b7eb9d904d")}>Fetch email details</Button>*/}
         </div>
     )
 }

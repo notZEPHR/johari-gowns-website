@@ -1,5 +1,4 @@
 import LegalPage from "@/components/legal-page";
-import EmailWrapper from "@/app/(root)/privacy-policy/email-wrapper";
 
 const PrivacyPolicyPage = () => {
     return (
