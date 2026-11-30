@@ -8,7 +8,7 @@ const apiSecret = process.env.TWILIO_API_SECRET;
 const client = twilio(apiKey, apiSecret, { accountSid: accountSid })
 
 export const createMessage = async (message: SmsNotification) => {
-    await client.messages.create({
+    return client.messages.create({
         ...message,
         contentVariables: JSON.stringify(message.contentVariables)
     })
